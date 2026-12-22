@@ -173,6 +173,15 @@ section[hidden]{display:none}
 .chart:hover .tip,.chart.touch .tip{opacity:1}
 .src{text-align:center;font-size:12px;color:var(--mut);margin:6px 0 0}
 @media(prefers-reduced-motion:reduce){.chart .ln,.chart .ar,.chart .pk{transition:none;stroke-dashoffset:0;opacity:1}.chart .pk circle:last-child{animation:none}}
+
+.hero{max-width:340px;margin:18px auto 26px}
+.hero .hv{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:2px solid var(--acc);background:#000}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .snd{position:absolute;right:10px;bottom:10px;border:0;background:rgba(0,0,0,.65);color:#fff;font:600 12px Poppins,sans-serif;padding:7px 12px;border-radius:99px;cursor:pointer}
+.hero figcaption{text-align:center;margin-top:12px}.hero figcaption b{display:block;font-size:18px}.hero figcaption span{display:block;color:var(--mut);font-size:13px}
+.loops .lp{position:relative;display:block;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000}
+.loops .lp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){#shorts .loops .lp:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 8px);justify-self:center}}
 </style>
 </head>
 <body>
@@ -186,7 +195,7 @@ section[hidden]{display:none}
 </nav>
 <header>
 <div class="id">
-<img src="https://pps.services.adobe.com/api/profile/90CF23B8686305C20A495E5D@AdobeID/image/019e8fdc-4140-409e-b009-237067ed760d/230" alt="Jonatha Sales">
+<img src="img/avatar.svg" alt="Jonatha Sales" width="112" height="112">
 <div><h1>Jonatha Sales</h1><p data-t="role"></p></div>
 </div>
 <div class="wire"></div>
@@ -196,9 +205,9 @@ section[hidden]{display:none}
 
 <section id="ba"><h2 data-t="baT"></h2><p class="basub" data-t="baS"></p>
 <div class="ba">
-<div class="ba-top"><div class="ba-card b on" id="baB"><small data-t="baB"></small><b>200</b><span data-t="baBs"></span></div><div class="ba-card a" id="baA"><small data-t="baA"></small><b>5 mil</b><span data-t="baAs"></span></div></div>
+<div class="ba-top"><div class="ba-card b on" id="baB"><small data-t="baB"></small><b>200</b><span data-t="baBs"></span></div><div class="ba-card a" id="baA"><small data-t="baA"></small><b data-t="n5">5 mil</b><span data-t="baAs"></span></div></div>
 <div class="ba-chart"><div class="plot"></div><input id="baR" type="range" min="0" max="69" value="0" step="0.1" aria-label="timeline"></div>
-<div class="ba-kpis"><div><b id="baV">0</b><span data-t="baV"></span></div><div><b id="baP">0</b><span data-t="baP"></span></div><div><b id="baD">0</b><span data-t="baD"></span></div></div>
+<div class="ba-kpis"><div><b id="baV">1 mi</b><span data-t="baV"></span></div><div><b id="baP">429 mil</b><span data-t="baP"></span></div><div><b id="baD">55</b><span data-t="baD"></span></div></div>
 <div class="ba-foot"><button id="baPlay" type="button" data-t="baPlay"></button><span class="src" data-t="fonte"></span></div>
 </div></section>
 
@@ -209,9 +218,11 @@ section[hidden]{display:none}
 <div><div class="grid shorts" data-ids="lDhLR6oWsjk"></div><h3>iFood</h3></div>
 </div></section>
 
-<section id="shorts" data-area="biz"><h2 data-t="shorts"></h2><div class="grid shorts" data-ids="G01T1mB_gj4,gco8EJUMpqM,c9v73PibDOU"></div></section>
+<section id="shorts" data-area="biz"><h2 data-t="shorts"></h2><div class="grid shorts loops"><a class="lp" href="https://www.youtube.com/shorts/G01T1mB_gj4" target="_blank" rel="noopener" data-t-label="lpL"><video muted loop playsinline autoplay preload="metadata" poster="media/loop_G01T1mB_gj4.jpg" src="media/loop_G01T1mB_gj4.mp4" aria-hidden="true"></video></a><a class="lp" href="https://www.youtube.com/shorts/gco8EJUMpqM" target="_blank" rel="noopener" data-t-label="lpL"><video muted loop playsinline autoplay preload="metadata" poster="media/loop_gco8EJUMpqM.jpg" src="media/loop_gco8EJUMpqM.mp4" aria-hidden="true"></video></a><a class="lp" href="https://www.youtube.com/shorts/c9v73PibDOU" target="_blank" rel="noopener" data-t-label="lpL"><video muted loop playsinline autoplay preload="metadata" poster="media/loop_c9v73PibDOU.jpg" src="media/loop_c9v73PibDOU.mp4" aria-hidden="true"></video></a></div></section>
 
-<section id="games" data-area="game"><h2 data-t="games"></h2><div class="grid brands">
+<section id="games" data-area="game"><h2 data-t="games"></h2>
+<figure class="hero"><div class="hv"><video id="heroV" src="media/antes_depois_reel.mp4" poster="media/antes_depois_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Antes e depois de edição de Reel"></video><button type="button" id="heroS" class="snd" aria-pressed="false"></button></div><figcaption><b data-t="heroT"></b><span data-t="heroS2"></span></figcaption></figure>
+<div class="grid brands">
 <div><div class="grid shorts" data-ids="JYOg5F70v_s"></div><h3>Filezera9</h3></div>
 <div><div class="grid shorts" data-ids="4KpucO_74xQ"></div><h3>Dudu</h3></div>
 </div></section>
@@ -261,11 +272,11 @@ section[hidden]{display:none}
 </main>
 <script>
 const T={
-es:{mBA:"Antes y después",baT:"Antes y después",baS:"Canal de YouTube de Matheus Brayan",baB:"ANTES · sin mí",baBs:"suscriptores",baA:"DESPUÉS · conmigo",baAs:"suscriptores",baV:"visualizaciones acumuladas",baP:"pico de audiencia mensual",baD:"días de trabajo",baPlay:"▶ Ver de nuevo",c1t:"Visualizaciones por día",c1p:"pico en un solo día",c2t:"Audiencia mensual",c2p:"en el punto más alto",c3t:"Visualizaciones por día",c3p:"de alcance en 60 días",fonte:"Datos de YouTube Studio",fonteig:"Datos de Instagram Insights, curva relativa",mBiz:"Empresarial",aAll:"Todo",aBiz:"Empresarial",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'seguidores nuevos',kpf:'visitas al perfil',kt:'publicación más vista',kp:'personas al mes en el pico',ret:'seguían viendo después de 30 segundos en "Fui na maior feira de food service do mundo" ▶',kv:"visualizaciones",kh:"horas vistas",ks:"suscriptores nuevos",brands:"Videos para Baly y iFood",mShorts:"Shorts",mLongs:"Largos",mArt:"Artes",mContact:"Contacto",role:"Editor de video y diseñador para creadores",see:"Ver portafolio",shorts:"Empresarial · Reels y Shorts",longs:"Empresarial · Videos largos",thumbs:"Miniaturas y artes",design:"Diseño e identidad visual",clients:"Clientes",matheus:"YouTube: horas de video vistas por la audiencia",storyT:"Mi historia",story:"Soy Jonatha, editor de video y diseñador de Fortaleza, Brasil. Trabajé en el equipo de SAW Escola con videos, miniaturas y piezas para redes. Hoy edito para streamers, un servidor de GTA RP y un perfil de viajes. Envíame un video tuyo y hablamos."},
-en:{mBA:"Before and after",baT:"Before and after",baS:"Matheus Brayan's YouTube channel",baB:"BEFORE · without me",baBs:"subscribers",baA:"AFTER · with me",baAs:"subscribers",baV:"total views",baP:"monthly audience peak",baD:"days of work",baPlay:"▶ Watch again",c1t:"Views per day",c1p:"peak in a single day",c2t:"Monthly audience",c2p:"at its highest",c3t:"Views per day",c3p:"of reach in 60 days",fonte:"Data from YouTube Studio",fonteig:"Data from Instagram Insights, relative curve",mBiz:"Business",aAll:"All",aBiz:"Business",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'new followers',kpf:'profile visits',kt:'top post views',kp:'monthly viewers at peak',ret:'were still watching after 30 seconds in "Fui na maior feira de food service do mundo" ▶',kv:"views",kh:"hours watched",ks:"new subscribers",brands:"Videos for Baly and iFood",mShorts:"Shorts",mLongs:"Long",mArt:"Art",mContact:"Contact",role:"Video editor and designer for creators",see:"See portfolio",shorts:"Business · Reels and Shorts",longs:"Business · Long form videos",thumbs:"Thumbnails and artwork",design:"Design and visual identity",clients:"Clients",matheus:"YouTube: hours of video watched by the audience",storyT:"My story",story:"I'm Jonatha, a video editor and designer from Fortaleza, Brazil. I worked on the SAW Escola team with videos, thumbnails and social media pieces. Today I edit for streamers, a GTA RP server and a travel profile. Send me one of your videos and let's talk."},
-pt:{mBA:"Antes e depois",baT:"Antes e depois",baS:"Canal do Matheus Brayan no YouTube",baB:"ANTES · sem mim",baBs:"inscritos",baA:"DEPOIS · comigo",baAs:"inscritos",baV:"visualizações acumuladas",baP:"pico do público mensal",baD:"dias de trabalho",baPlay:"▶ Ver de novo",c1t:"Visualizações por dia",c1p:"pico em um único dia",c2t:"Público mensal",c2p:"no ponto mais alto",c3t:"Visualizações por dia",c3p:"de alcance em 60 dias",fonte:"Dados do YouTube Studio",fonteig:"Dados do Instagram Insights, curva relativa",mBiz:"Empresarial",aAll:"Tudo",aBiz:"Empresarial",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'seguidores novos',kpf:'visitas ao perfil',kt:'no post mais visto',kp:'pessoas por mês no auge',ret:'ainda assistindo depois de 30 segundos em "Fui na maior feira de food service do mundo" ▶',kv:"visualizações",kh:"horas assistidas",ks:"inscritos novos",brands:"Edições para Baly e iFood",mShorts:"Shorts",mLongs:"Longos",mArt:"Artes",mContact:"Contato",role:"Editor de vídeo e designer para criadores",see:"Ver portfólio",shorts:"Empresarial · Reels e Shorts",longs:"Empresarial · Vídeos longos",thumbs:"Thumbs e artes",design:"Design e identidade visual",clients:"Clientes",matheus:"YouTube: horas de vídeo assistidas pelo público",storyT:"Minha história",story:"Sou o Jonatha, editor de vídeo e designer de Fortaleza. Trabalhei no time da SAW Escola com vídeos, thumbs e peças para redes. Hoje edito para streamers, um servidor de GTA RP e um perfil de viagens. Me manda um vídeo seu e a gente conversa."}};
+es:{mBA:"Antes y después",baT:"Antes y después",baS:"Canal de YouTube de Matheus Brayan",baB:"ANTES · sin mí",baBs:"suscriptores",baA:"DESPUÉS · conmigo",baAs:"suscriptores",baV:"visualizaciones acumuladas",baP:"pico de audiencia mensual",baD:"días de trabajo",baPlay:"▶ Ver de nuevo",n5:"5 mil",heroT:"Antes y después de la edición",heroS2:"Material en bruto junto al Reel final (Reel empresarial, SAW Escola)",snd0:"Activar sonido",snd1:"Silenciar",lpL:"Ver el Reel completo",c1t:"Visualizaciones por día",c1p:"pico en un solo día",c2t:"Audiencia mensual",c2p:"en el punto más alto",c3t:"Visualizaciones por día",c3p:"de alcance en 60 días",fonte:"Datos de YouTube Studio",fonteig:"Datos de Instagram Insights, curva relativa",mBiz:"Empresarial",aAll:"Todo",aBiz:"Empresarial",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'seguidores nuevos',kpf:'visitas al perfil',kt:'publicación más vista',kp:'personas al mes en el pico',ret:'seguían viendo después de 30 segundos en "Fui na maior feira de food service do mundo" ▶',kv:"visualizaciones",kh:"horas vistas",ks:"suscriptores nuevos",brands:"Videos para Baly y iFood",mShorts:"Shorts",mLongs:"Largos",mArt:"Artes",mContact:"Contacto",role:"Editor de video y diseñador para creadores",see:"Ver portafolio",shorts:"Empresarial · Reels y Shorts",longs:"Empresarial · Videos largos",thumbs:"Miniaturas y artes",design:"Diseño e identidad visual",clients:"Clientes",matheus:"YouTube: horas de video vistas por la audiencia",storyT:"Mi historia",story:"Soy Jonatha, editor de video y diseñador de Fortaleza, Brasil. Trabajé en el equipo de SAW Escola con videos, miniaturas y piezas para redes. Hoy edito para streamers, un servidor de GTA RP y un perfil de viajes. Envíame un video tuyo y hablamos."},
+en:{mBA:"Before and after",baT:"Before and after",baS:"Matheus Brayan's YouTube channel",baB:"BEFORE · without me",baBs:"subscribers",baA:"AFTER · with me",baAs:"subscribers",baV:"total views",baP:"monthly audience peak",baD:"days of work",baPlay:"▶ Watch again",n5:"5K",heroT:"Before and after the edit",heroS2:"Raw footage next to the final Reel (business Reel, SAW Escola)",snd0:"Sound on",snd1:"Mute",lpL:"Watch the full Reel",c1t:"Views per day",c1p:"peak in a single day",c2t:"Monthly audience",c2p:"at its highest",c3t:"Views per day",c3p:"of reach in 60 days",fonte:"Data from YouTube Studio",fonteig:"Data from Instagram Insights, relative curve",mBiz:"Business",aAll:"All",aBiz:"Business",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'new followers',kpf:'profile visits',kt:'top post views',kp:'monthly viewers at peak',ret:'were still watching after 30 seconds in "Fui na maior feira de food service do mundo" ▶',kv:"views",kh:"hours watched",ks:"new subscribers",brands:"Videos for Baly and iFood",mShorts:"Shorts",mLongs:"Long",mArt:"Art",mContact:"Contact",role:"Video editor and designer for creators",see:"See portfolio",shorts:"Business · Reels and Shorts",longs:"Business · Long form videos",thumbs:"Thumbnails and artwork",design:"Design and visual identity",clients:"Clients",matheus:"YouTube: hours of video watched by the audience",storyT:"My story",story:"I'm Jonatha, a video editor and designer from Fortaleza, Brazil. I worked on the SAW Escola team with videos, thumbnails and social media pieces. Today I edit for streamers, a GTA RP server and a travel profile. Send me one of your videos and let's talk."},
+pt:{mBA:"Antes e depois",baT:"Antes e depois",baS:"Canal do Matheus Brayan no YouTube",baB:"ANTES · sem mim",baBs:"inscritos",baA:"DEPOIS · comigo",baAs:"inscritos",baV:"visualizações acumuladas",baP:"pico do público mensal",baD:"dias de trabalho",baPlay:"▶ Ver de novo",n5:"5 mil",heroT:"Antes e depois da edição",heroS2:"Bruto sem edição ao lado do Reel final (Reel empresarial, SAW Escola)",snd0:"Ativar som",snd1:"Silenciar",lpL:"Ver o Reel completo",c1t:"Visualizações por dia",c1p:"pico em um único dia",c2t:"Público mensal",c2p:"no ponto mais alto",c3t:"Visualizações por dia",c3p:"de alcance em 60 dias",fonte:"Dados do YouTube Studio",fonteig:"Dados do Instagram Insights, curva relativa",mBiz:"Empresarial",aAll:"Tudo",aBiz:"Empresarial",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'seguidores novos',kpf:'visitas ao perfil',kt:'no post mais visto',kp:'pessoas por mês no auge',ret:'ainda assistindo depois de 30 segundos em "Fui na maior feira de food service do mundo" ▶',kv:"visualizações",kh:"horas assistidas",ks:"inscritos novos",brands:"Edições para Baly e iFood",mShorts:"Shorts",mLongs:"Longos",mArt:"Artes",mContact:"Contato",role:"Editor de vídeo e designer para criadores",see:"Ver portfólio",shorts:"Empresarial · Reels e Shorts",longs:"Empresarial · Vídeos longos",thumbs:"Thumbs e artes",design:"Design e identidade visual",clients:"Clientes",matheus:"YouTube: horas de vídeo assistidas pelo público",storyT:"Minha história",story:"Sou o Jonatha, editor de vídeo e designer de Fortaleza. Trabalhei no time da SAW Escola com vídeos, thumbs e peças para redes. Hoje edito para streamers, um servidor de GTA RP e um perfil de viagens. Me manda um vídeo seu e a gente conversa."}};
 const W={es:"Hola Jonatha, vi tu portafolio y quiero hablar contigo.",en:"Hi Jonatha, I saw your portfolio and I'd like to talk.",pt:"Oi Jonatha, vi seu portfólio e quero conversar."};
-function setLang(l){document.getElementById("wa").href="https://wa.me/558587082006?text="+encodeURIComponent(W[l]);document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
+function setLang(l){document.querySelectorAll('[data-t-label]').forEach(e=>e.setAttribute('aria-label',T[l][e.dataset.tLabel]));const hs=document.getElementById('heroS');if(hs){hs.dataset.k=document.getElementById('heroV').muted?'snd0':'snd1';hs.textContent=T[l][hs.dataset.k]}document.getElementById("wa").href="https://wa.me/558587082006?text="+encodeURIComponent(W[l]);document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 const n=navigator.language.slice(0,2);setLang(T[n]?n:'es');
 
@@ -332,21 +343,34 @@ function cpl(){cp.textContent=CT[document.documentElement.lang]?CT[document.docu
 cp.onclick=async()=>{try{await navigator.clipboard.writeText('jonatha.arty@gmail.com')}catch(e){const t=document.createElement('textarea');t.value='jonatha.arty@gmail.com';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}cp.textContent=(CT[document.documentElement.lang]||CT.es)[1];setTimeout(cpl,2000)};
 cpl();new MutationObserver(cpl).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
+// hero com som opcional e loops mudos (pausam fora da tela e com movimento reduzido)
+(function(){
+const hv=document.getElementById('heroV'),hs=document.getElementById('heroS');
+const lab=()=>{const l=document.documentElement.lang;hs.textContent=T[l]?T[l][hv.muted?'snd0':'snd1']:''};
+hs.onclick=()=>{hv.muted=!hv.muted;if(!hv.muted)hv.play();hs.setAttribute('aria-pressed',!hv.muted);lab()};
+lab();new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const vs=[...document.querySelectorAll('.loops video'),hv];
+if(calm){vs.forEach(v=>{v.removeAttribute('autoplay');v.pause()})}
+if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});vs.forEach(v=>io.observe(v))}
+})();
+
 // contadores 0 -> valor certo, brilho, inclinação e repetir ao clicar
 (function(){
 const ease=t=>t>=1?1:1-Math.pow(2,-10*t);
-function F(el,x){return el.dataset.fmt==='mi'?(x>=1000?'1 mi':x+' mil'):x+(el.dataset.suf||'')}
+const SUF={en:{' mil h':'K h',' mil+':'K+',' picos':' peaks'},es:{},pt:{}};
+function F(el,x){const l=document.documentElement.lang,s=el.dataset.suf||'';return x+((SUF[l]||{})[s]||s)}
 function run(el,dur){const n=+el.dataset.n,suf=el.dataset.suf||'',host=el.closest('.kpis div,.ret,.chart,.client'),bar=host&&host.querySelector('.bar'),ring=el.closest('.ring');
   if(calm){el.textContent=F(el,n);if(bar)bar.style.width='100%';if(ring)ring.style.setProperty('--p',n);return}
   el.classList.remove('done');const t0=performance.now();
   (function f(t){const p=Math.min(1,(t-t0)/dur),v=ease(p);el.textContent=F(el,Math.round(n*v));if(bar)bar.style.width=v*100+'%';if(ring)ring.style.setProperty('--p',n*v);
     if(p<1)requestAnimationFrame(f);else{void el.offsetWidth;el.classList.add('done')}})(t0)}
 const els=[...document.querySelectorAll('[data-n]')];
-if(!calm)els.forEach(el=>{el.textContent=F(el,0);const r=el.closest('.ring');if(r)r.style.setProperty('--p',0)});
+function lock(){els.forEach(el=>{const n=+el.dataset.n,h=el.closest('.kpis div,.ret,.chart,.client'),bar=h&&h.querySelector('.bar'),r=el.closest('.ring');el.textContent=F(el,n);if(bar)bar.style.width='100%';if(r)r.style.setProperty('--p',n)})}
+lock();new MutationObserver(lock).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 const seen=new Set();
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target.querySelector('[data-n]');if(!el||seen.has(el))return;seen.add(el);
   const i=[...e.target.parentElement.children].indexOf(e.target);setTimeout(()=>run(el,2200),i*160)}),{threshold:.5});
-els.forEach(el=>{const h=el.closest('.kpis div,.ret,.chart,.client');io2.observe(h);h.addEventListener('click',ev=>{if(h.tagName!=='A'){run(el,1800)}else if(ev.target.closest('.ring')){ev.preventDefault();run(el,1800)}});h.addEventListener('keydown',ev=>{if(ev.key==='Enter')run(el,1800)})});
+els.forEach(el=>{const h=el.closest('.kpis div,.ret,.chart,.client');h.addEventListener('click',ev=>{if(h.tagName!=='A'){run(el,1800)}else if(ev.target.closest('.ring')){ev.preventDefault();run(el,1800)}});h.addEventListener('keydown',ev=>{if(ev.key==='Enter')run(el,1800)})});
 if(matchMedia('(hover:hover)').matches&&!calm)document.querySelectorAll('.kpis div,.ret').forEach(h=>{
   h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;h.style.setProperty('--mx',x*100+'%');h.style.setProperty('--my',y*100+'%');h.style.transform=`perspective(700px) rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg) translateY(-3px)`});
   h.addEventListener('pointerleave',()=>{h.style.transform=''})});
@@ -400,15 +424,16 @@ document.querySelectorAll('.chart').forEach(f=>{
 // antes e depois: cursor no tempo, números reais acumulados
 (function(){
 const CUM=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9, 6.3, 20.1, 64.2, 117.2, 213.9, 402.4, 486.2, 563.3, 624.1, 656.5, 681.0, 704.9, 719.2, 739.2, 763.7, 789.3, 809.2, 834.8, 862.7, 871.4, 877.4, 885.6, 895.5, 901.4, 906.3, 908.9, 911.5, 912.4, 914.5, 925.5, 935.9, 943.5, 944.5, 945.4, 946.9, 948.9, 950.4, 951.9, 954.0, 954.3, 954.7, 955.1, 955.4, 955.8, 956.7, 961.6, 970.3, 979.7, 990.7, 1011.1, 1017.7, 1021.4, 1025.1, 1029.4],PK=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 30, 51, 94, 180, 230, 257, 295, 308, 321, 332, 338, 348, 356, 367, 380, 394, 410, 412, 418, 418, 423, 423, 426, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429],N=CUM.length,START=14;
-const W=640,H=300,L=52,R=16,T=26,B=36,pw=W-L-R,ph=H-T-B,YM=1150;
+const W=640,H=300,L=66,R=16,T=26,B=36,pw=W-L-R,ph=H-T-B,YM=1150;
 const X=i=>L+i*pw/(N-1),Y=x=>T+ph-x/YM*ph;
 const fmt=d=>{const t=new Date(2026,8,22+d);return String(t.getDate()).padStart(2,'0')+'/'+String(t.getMonth()+1).padStart(2,'0')};
-const fv=x=>x>=1000?'1 mi':x>=1?Math.round(x)+' mil':'0';
+const LG=()=>document.documentElement.lang;
+const fv=x=>{const l=LG();if(x>=1000)return l==='en'?'1M':l==='es'?'1 M':'1 mi';if(x>=1)return l==='en'?Math.round(x)+'K':Math.round(x)+' mil';return '0'};
 const line='M'+CUM.map((c,i)=>X(i).toFixed(1)+' '+Y(c).toFixed(1)).join('L');
 const box=document.querySelector('.ba-chart .plot');
 box.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><clipPath id="baClip"><rect id="baC" x="${L}" y="0" width="0" height="${H}"/></clipPath><linearGradient id="baG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fae6e" stop-opacity=".5"/><stop offset="1" stop-color="#3fae6e" stop-opacity="0"/></linearGradient></defs>
 <rect x="${L}" y="${T}" width="${X(START)-L}" height="${ph}" fill="rgba(255,255,255,.05)"/><rect x="${X(START)}" y="${T}" width="${W-R-X(START)}" height="${ph}" fill="rgba(63,174,110,.07)"/>
-${[0,500,1000].map(t=>`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end">${t==0?'0':t==500?'500 mil':'1 mi'}</text>`).join('')}
+${[0,500,1000].map(t=>`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}"/><text class="yl" data-v="${t}" x="${L-8}" y="${Y(t)+4}" text-anchor="end">${t==0?'0':fv(t)}</text>`).join('')}
 <line x1="${X(START)}" x2="${X(START)}" y1="${T}" y2="${T+ph}" stroke="#3fae6e" stroke-dasharray="3 4" opacity=".8"/>
 <text class="tagb" x="${L+8}" y="${T+16}">${document.querySelector('#baB small').textContent}</text><text class="taga" x="${W-R-8}" y="${T+16}" text-anchor="end">${document.querySelector('#baA small').textContent}</text>
 <text x="${L}" y="${H-10}">${fmt(0)}</text><text x="${W-R}" y="${H-10}" text-anchor="end">${fmt(N-1)}</text>
@@ -416,7 +441,7 @@ ${[0,500,1000].map(t=>`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="$
 <g id="baH"><line id="baHl" y1="${T}" y2="${T+ph}" stroke="#fff" opacity=".5"/><circle id="baHc" r="7" fill="#fff" stroke="#3fae6e" stroke-width="3"/></g></svg>`;
 const svg=box.querySelector('svg'),clip=document.getElementById('baC'),hl=document.getElementById('baHl'),hc=document.getElementById('baHc'),rng=document.getElementById('baR');
 const bV=document.getElementById('baV'),bP=document.getElementById('baP'),bD=document.getElementById('baD'),cB=document.getElementById('baB'),cA=document.getElementById('baA');
-function upd(p){const i=Math.max(0,Math.min(N-1,p)),k=Math.floor(i),fr=i-k,c=CUM[k]+((CUM[Math.min(N-1,k+1)]||CUM[k])-CUM[k])*fr,pk=PK[Math.round(i)];
+let upd=function(p){const i=Math.max(0,Math.min(N-1,p)),k=Math.floor(i),fr=i-k,c=CUM[k]+((CUM[Math.min(N-1,k+1)]||CUM[k])-CUM[k])*fr,pk=PK[Math.round(i)];
   clip.setAttribute('width',X(i)-L);hl.setAttribute('x1',X(i));hl.setAttribute('x2',X(i));hc.setAttribute('cx',X(i));hc.setAttribute('cy',Y(c));rng.value=i;
   bV.textContent=fv(c);bP.textContent=fv(pk);bD.textContent=Math.max(0,Math.round(i-START));
   const after=i>=START+6;cA.classList.toggle('on',after);cB.classList.toggle('on',!after)}
@@ -425,8 +450,9 @@ let raf=0;function play(){cancelAnimationFrame(raf);const calm=matchMedia('(pref
 function drag(e){cancelAnimationFrame(raf);const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;upd((x-L)/pw*(N-1))}
 svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);drag(e);svg.onpointermove=drag});svg.addEventListener('pointerup',()=>{svg.onpointermove=null});
 rng.addEventListener('input',()=>{cancelAnimationFrame(raf);upd(+rng.value)});
-document.getElementById('baPlay').onclick=play;upd(0);
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();setTimeout(play,500)}}),{threshold:.35}).observe(document.getElementById('ba'));
+let cur=N-1;const _u=upd;upd=function(p){cur=p;_u(p)};document.getElementById('baPlay').onclick=play;upd(N-1);
+function relang(){upd(cur);document.querySelectorAll('.ba-chart .yl').forEach(t=>{const v=+t.dataset.v;t.textContent=v==0?'0':fv(v)});const tb=document.querySelector('.ba-chart .tagb'),ta=document.querySelector('.ba-chart .taga');if(tb)tb.textContent=document.querySelector('#baB small').textContent;if(ta)ta.textContent=document.querySelector('#baA small').textContent}
+new MutationObserver(relang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 </body>
