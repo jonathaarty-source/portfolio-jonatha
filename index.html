@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jonatha Sales | Video Editor & Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0f;--card:#141419;--line:#26262f;--txt:#f4f4f2;--mut:#a5a5b0;--acc:#23874c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg) radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.4px) 0 0/24px 24px;color:var(--txt);font-family:Poppins,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+main{max-width:980px;margin:0 auto;padding:24px 20px 72px}
+nav{display:flex;justify-content:flex-end;gap:6px}
+nav button{background:none;border:1px solid var(--line);color:var(--mut);font:500 13px Poppins,sans-serif;padding:6px 14px;border-radius:99px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--txt);color:#000;border-color:var(--txt)}
+header{display:flex;flex-direction:column;align-items:center;margin-top:28px}
+.id{display:flex;align-items:center;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px 34px 22px 22px}
+.id img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--acc)}
+h1{font-size:32px;line-height:1.15}
+.id p{color:var(--mut)}
+.wire{width:2px;height:28px;background:var(--line)}
+.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:600;text-decoration:none;padding:12px 28px;border-radius:99px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+section{background:rgba(20,20,25,.92);border:1px solid var(--line);border-radius:28px;padding:28px;margin-top:36px}
+h2{font-size:22px;margin-bottom:18px;text-align:center}
+.grid{display:grid;gap:16px}
+.shorts{grid-template-columns:repeat(3,1fr)}
+.longs{grid-template-columns:repeat(2,1fr)}
+.works{grid-template-columns:repeat(3,1fr)}
+.v{position:relative;border:0;background:#000;border-radius:18px;overflow:hidden;cursor:pointer;width:100%;display:block;transition:transform .2s}
+.v:hover{transform:translateY(-4px)}
+.v:focus-visible{outline:3px solid var(--acc)}
+.shorts .v{aspect-ratio:9/16}.longs .v{aspect-ratio:16/9}
+.v img,.v iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.v::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(0,0,0,.65) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/26px no-repeat}
+.v.on::after{display:none}.v.on:hover{transform:none}
+.wide{grid-template-columns:repeat(2,1fr);margin-bottom:16px}
+figure{border-radius:16px;overflow:hidden;background:#000}
+figure img{display:block;width:100%;height:100%;object-fit:cover}
+.works figure{aspect-ratio:4/3}
+figcaption{display:none}
+.client{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px 26px;text-decoration:none;color:inherit}
+.client:hover{border-color:var(--acc)}
+.num{font-size:38px;font-weight:700;color:#3fae6e;line-height:1.1;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px;color:var(--mut)}
+.story{text-align:center;max-width:640px;margin:0 auto;color:var(--mut)}
+.contact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.contact .alt{background:none;color:var(--txt);border:1px solid var(--line)}
+@media(max-width:760px){.shorts{grid-template-columns:repeat(2,1fr)}.longs,.wide{grid-template-columns:1fr}.works{grid-template-columns:repeat(2,1fr)}section{padding:18px}}
+@media(max-width:480px){.id{flex-direction:column;text-align:center;padding:24px;gap:12px}h1{font-size:26px}.works{grid-template-columns:1fr}}
+#bar{position:fixed;left:0;top:0;height:3px;background:var(--acc);width:0;z-index:30}
+#menu{position:sticky;top:10px;z-index:20;display:flex;gap:4px;justify-content:center;width:max-content;max-width:100%;margin:28px auto 0;padding:6px;background:rgba(20,20,25,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;overflow-x:auto}
+#menu a{color:var(--mut);text-decoration:none;font-size:13px;padding:6px 14px;border-radius:99px;white-space:nowrap}
+#menu a.cur{background:var(--acc);color:#fff;font-weight:600}
+section{scroll-margin-top:70px}
+.js section{opacity:0;transform:translateY(40px);transition:opacity .6s,transform .6s,background .6s}
+.js section.in{opacity:1;transform:none}
+body::before{content:"";position:fixed;left:var(--x,-999px);top:var(--y,-999px);width:520px;height:520px;margin:-260px;background:radial-gradient(circle,rgba(35,135,76,.16),transparent 65%);pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+figure{cursor:zoom-in;transition:transform .2s}figure:hover{transform:scale(1.03)}
+.v iframe.pv{pointer-events:none}
+#box{border:0;background:rgba(0,0,0,.94);width:100vw;height:100vh;max-width:100vw;max-height:100vh;color:#fff}
+#box[open]{display:flex;align-items:center;justify-content:center}
+#box img{max-width:86vw;max-height:86vh;border-radius:14px}
+#box button{position:fixed;background:rgba(255,255,255,.12);border:0;color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
+#bx{right:18px;top:18px}#bp{left:14px;top:50%}#bn{right:14px;top:50%}
+@media(prefers-reduced-motion:reduce){.js section{opacity:1;transform:none;transition:none}body::before{display:none}}
+.brands{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:28px}
+.brands .shorts{grid-template-columns:1fr}
+.brands h3{text-align:center;margin-top:12px;font-size:20px}
+.brands .v{border:2px solid var(--acc)}
+.shorts.four{grid-template-columns:repeat(4,1fr)}
+.works figure{position:relative;cursor:pointer}
+.works figcaption{display:block;position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.75);padding:5px 12px;border-radius:99px;font-size:13px;font-weight:600}
+#side{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(760px,100vw);max-width:100vw;background:var(--card);color:var(--txt);border:0;border-left:1px solid var(--line);padding:0;overflow-y:auto}
+#side[open]{animation:in .35s ease}
+@keyframes in{from{transform:translateX(100%)}}
+#side::backdrop{background:rgba(0,0,0,.7)}
+#side header{position:sticky;top:0;flex-direction:row;justify-content:space-between;margin:0;padding:14px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+#side header button{background:rgba(255,255,255,.12);border:0;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer}
+#side .imgs{padding:16px;display:grid;gap:14px}
+#side img{width:100%;display:block;border-radius:12px}
+@media(max-width:760px){.shorts.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.brands{grid-template-columns:minmax(0,300px)}}
+@media(prefers-reduced-motion:reduce){#side[open]{animation:none}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.kpis b{display:block;font-size:clamp(20px,5vw,32px);color:#3fae6e}
+.kpis span{font-size:13px;color:var(--mut)}
+.ret{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:16px 0;padding:16px;background:var(--card);border:1px solid var(--acc);border-radius:14px;color:inherit;text-decoration:none;text-align:center}
+.ret b{font-size:32px;color:#3fae6e}
+@media(max-width:620px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpis div{position:relative;overflow:hidden;cursor:pointer;transition:transform .25s ease,border-color .25s,box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+.kpis div::before,.ret::before{content:"";position:absolute;inset:0;background:radial-gradient(180px circle at var(--mx,50%) var(--my,0%),rgba(63,174,110,.22),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.kpis div:hover,.kpis div:focus-visible,.ret:hover{border-color:var(--acc);box-shadow:0 10px 40px -12px rgba(63,174,110,.55);outline:0}
+.kpis div:hover::before,.ret:hover::before{opacity:1}
+.kpis .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),#6fe3a0);box-shadow:0 0 12px #3fae6e}
+.kpis b{font-variant-numeric:tabular-nums}
+.done{animation:pop .6s ease}
+@keyframes pop{40%{transform:scale(1.14);text-shadow:0 0 28px #3fae6e}}
+.ret{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#3fae6e calc(var(--p,67)*1%),rgba(255,255,255,.1) 0)}
+.ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;font-size:26px;font-variant-numeric:tabular-nums}
+.num{cursor:pointer}
+.kpis.k3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:620px){.kpis.k3{grid-template-columns:repeat(3,1fr);gap:8px}.kpis.k3 div{padding:12px 6px}}
+@property --tc{syntax:'<color>';inherits:true;initial-value:#0b0b0f}
+@property --tx{syntax:'<percentage>';inherits:true;initial-value:50%}
+@property --ty{syntax:'<percentage>';inherits:true;initial-value:40%}
+#tint{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;overflow:hidden;
+ transition:opacity .7s ease,--tc .7s ease,--tx .9s cubic-bezier(.2,.8,.2,1),--ty .9s cubic-bezier(.2,.8,.2,1);
+ background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px) 0 0/24px 24px,radial-gradient(95% 85% at var(--tx) var(--ty),var(--tc) 0%,color-mix(in srgb,var(--tc) 42%,#0b0b0f) 48%,#0b0b0f 100%)}
+#tint::after{content:"";position:absolute;inset:-20%;background:radial-gradient(38% 38% at var(--tx) var(--ty),rgba(255,255,255,.16),transparent 70%);animation:breath 3.2s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.22);opacity:.55}}
+body.tinted #tint{opacity:1}
+body.tinted section{background:rgba(12,12,16,.5);backdrop-filter:blur(8px)}
+[data-c]{transition:transform .25s ease,box-shadow .4s ease}
+[data-c]:hover,[data-c].lit{box-shadow:0 24px 90px -12px var(--c),0 0 0 2px var(--c)}
+@media(prefers-reduced-motion:reduce){#tint::after{animation:none}}
+.areas{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:30px 0 -10px}
+.areas button{font:inherit;font-weight:600;font-size:15px;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 24px;cursor:pointer;transition:all .25s}
+.areas button:hover{border-color:var(--acc);transform:translateY(-2px)}
+.areas button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 30px -8px var(--acc)}
+section[hidden]{display:none}
+@media(max-width:760px){#shorts .shorts .v:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 8px);justify-self:center}}
+.basub{text-align:center;color:var(--mut);margin:-8px 0 18px}
+.ba-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.ba-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;opacity:.45;transform:scale(.97);transition:all .5s ease}
+.ba-card.b.on{opacity:1;transform:none;border-color:#6b6b78;box-shadow:0 10px 40px -16px #6b6b78}
+.ba-card.a.on{opacity:1;transform:none;border-color:var(--acc);box-shadow:0 10px 50px -12px rgba(63,174,110,.7)}
+.ba-card small{display:block;font-size:12px;letter-spacing:.08em;color:var(--mut);font-weight:600}
+.ba-card b{display:block;font-size:clamp(30px,8vw,46px);line-height:1.15}
+.ba-card.a b{color:#3fae6e}.ba-card.b b{color:#a5a5b0}
+.ba-card span{font-size:13px;color:var(--mut)}
+.ba-chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 8px}
+.ba-chart svg{width:100%;height:auto;display:block;touch-action:none;cursor:ew-resize}
+.ba-chart text{fill:#a5a5b0;font-size:13px;font-family:Poppins,system-ui,sans-serif}
+.ba-chart .gl{stroke:rgba(255,255,255,.08)}
+.ba-chart .ghost{fill:none;stroke:rgba(255,255,255,.16);stroke-width:2;stroke-dasharray:4 5}
+.ba-chart .live{fill:none;stroke:#3fae6e;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(63,174,110,.7))}
+.ba-chart .tagb{fill:#a5a5b0;font-weight:600;font-size:12px;letter-spacing:.08em}.ba-chart .taga{fill:#3fae6e;font-weight:600;font-size:12px;letter-spacing:.08em}
+.ba-chart input[type=range]{width:100%;margin:6px 0 0;accent-color:#3fae6e;cursor:pointer}
+.ba-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.ba-kpis div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.ba-kpis b{display:block;font-size:clamp(20px,5.5vw,34px);color:#3fae6e;font-variant-numeric:tabular-nums}
+.ba-kpis span{font-size:13px;color:var(--mut)}
+.ba-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#baPlay{font:inherit;font-weight:600;color:#fff;background:var(--acc);border:0;border-radius:99px;padding:10px 22px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#baPlay:hover{transform:translateY(-2px);box-shadow:0 8px 28px -8px var(--acc)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:16px 0}
+.charts.one{grid-template-columns:minmax(0,640px);justify-content:center}
+.chart{position:relative;margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px 10px;transition:border-color .25s,box-shadow .25s}
+.chart:hover{border-color:var(--acc);box-shadow:0 10px 40px -14px rgba(63,174,110,.6)}
+.chart figcaption{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--txt);font-weight:600}
+.chart .big{text-align:right;line-height:1.1}
+.chart .big b{font-size:28px;color:#3fae6e;font-variant-numeric:tabular-nums}
+.chart .big em{display:block;font-style:normal;font-size:12px;font-weight:400;color:var(--mut)}
+.chart svg{width:100%;height:auto;display:block;overflow:visible;touch-action:pan-y}
+.chart .gl{stroke:rgba(255,255,255,.08);stroke-width:1}
+.chart text{fill:#a5a5b0;font-size:14px;font-family:Poppins,system-ui,sans-serif}
+.chart .ln{fill:none;stroke:#3fae6e;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:var(--len,2000);stroke-dashoffset:var(--len,2000);transition:stroke-dashoffset 2.4s cubic-bezier(.4,.1,.2,1)}
+.chart.go .ln{stroke-dashoffset:0}
+.chart .ar{opacity:0;transition:opacity 1s 1.6s}.chart.go .ar{opacity:1}
+.chart .pk{opacity:0;transition:opacity .5s 2.2s}.chart.go .pk{opacity:1}
+.chart .pk circle:last-child{animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
+.chart .cur{opacity:0;transition:opacity .15s;pointer-events:none}
+.chart:hover .cur,.chart.touch .cur{opacity:1}
+.tip{position:absolute;pointer-events:none;background:#0b0b0f;border:1px solid var(--acc);border-radius:8px;padding:4px 10px;font-size:12px;white-space:nowrap;opacity:0;transform:translate(-50%,-135%);transition:opacity .15s}
+.chart:hover .tip,.chart.touch .tip{opacity:1}
+.src{text-align:center;font-size:12px;color:var(--mut);margin:6px 0 0}
+@media(prefers-reduced-motion:reduce){.chart .ln,.chart .ar,.chart .pk{transition:none;stroke-dashoffset:0;opacity:1}.chart .pk circle:last-child{animation:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="tint"></div>
+<dialog id="side" aria-labelledby="sideT"><header><h2 id="sideT" style="margin:0"></h2><button aria-label="Close">✕</button></header><div class="imgs"></div></dialog>
+<dialog id="box"><button id="bx" aria-label="Close">✕</button><button id="bp" aria-label="Previous">‹</button><img alt=""><button id="bn" aria-label="Next">›</button></dialog>
+<main>
+<nav aria-label="Language">
+<button data-l="es">Español</button><button data-l="en">English</button><button data-l="pt">Português</button>
+</nav>
+<header>
+<div class="id">
+<img src="https://pps.services.adobe.com/api/profile/90CF23B8686305C20A495E5D@AdobeID/image/019e8fdc-4140-409e-b009-237067ed760d/230" alt="Jonatha Sales">
+<div><h1>Jonatha Sales</h1><p data-t="role"></p></div>
+</div>
+<div class="wire"></div>
+<a class="btn" href="#brands" data-t="see"></a>
+</header>
+<div id="menu"><a href="#ba" data-t="mBA"></a><a href="#brands" data-t="mBiz"></a><a href="#games" data-t="mGames"></a><a href="#longs" data-t="mLongs"></a><a href="#thumbs" data-t="mArt"></a><a href="#clients" data-t="clients"></a><a href="#contact" data-t="mContact"></a></div>
+
+<section id="ba"><h2 data-t="baT"></h2><p class="basub" data-t="baS"></p>
+<div class="ba">
+<div class="ba-top"><div class="ba-card b on" id="baB"><small data-t="baB"></small><b>200</b><span data-t="baBs"></span></div><div class="ba-card a" id="baA"><small data-t="baA"></small><b>5 mil</b><span data-t="baAs"></span></div></div>
+<div class="ba-chart"><div class="plot"></div><input id="baR" type="range" min="0" max="69" value="0" step="0.1" aria-label="timeline"></div>
+<div class="ba-kpis"><div><b id="baV">0</b><span data-t="baV"></span></div><div><b id="baP">0</b><span data-t="baP"></span></div><div><b id="baD">0</b><span data-t="baD"></span></div></div>
+<div class="ba-foot"><button id="baPlay" type="button" data-t="baPlay"></button><span class="src" data-t="fonte"></span></div>
+</div></section>
+
+<div class="areas" role="group"><button data-a="all" aria-pressed="true" data-t="aAll"></button><button data-a="biz" aria-pressed="false" data-t="aBiz"></button><button data-a="game" aria-pressed="false" data-t="aGame"></button></div>
+
+<section id="brands" data-area="biz"><h2 data-t="brands"></h2><div class="grid brands">
+<div><div class="grid shorts" data-ids="dbuIsVG-42s"></div><h3>Baly Energy Drink</h3></div>
+<div><div class="grid shorts" data-ids="lDhLR6oWsjk"></div><h3>iFood</h3></div>
+</div></section>
+
+<section id="shorts" data-area="biz"><h2 data-t="shorts"></h2><div class="grid shorts" data-ids="G01T1mB_gj4,gco8EJUMpqM,c9v73PibDOU"></div></section>
+
+<section id="games" data-area="game"><h2 data-t="games"></h2><div class="grid brands">
+<div><div class="grid shorts" data-ids="JYOg5F70v_s"></div><h3>Filezera9</h3></div>
+<div><div class="grid shorts" data-ids="4KpucO_74xQ"></div><h3>Dudu</h3></div>
+</div></section>
+
+<section id="longs" data-area="biz"><h2 data-t="longs"></h2><div class="grid longs" data-ids="bctReypQE_4,107g4lQ2aXA,gwjDQpfOifk,eGYb_Jd0siA,50i56p9cJp8,VmsIFzl2D7A"></div></section>
+
+<section id="thumbs"><h2 data-t="thumbs"></h2>
+<div class="grid wide">
+<figure><img src="img/thumb_cofre.jpg" alt="Thumbnail GTA VI, safe"></figure>
+<figure><img src="img/thumb_vicecity.jpg" alt="Thumbnail GTA VI, Vice City"></figure>
+<figure><img src="img/longo_ICYAdgGaDRE.jpg" alt="Thumbnail CS2"></figure>
+<figure><img src="img/tanilson_cartao_B.jpg" alt="Tanilson Soares, New Year card"></figure>
+</div>
+</section>
+
+<section><h2 data-t="design"></h2>
+<div class="grid works" id="works"></div>
+</section>
+
+<section id="clients"><h2 data-t="clients"></h2>
+<a class="client" href="https://www.youtube.com/watch?v=107g4lQ2aXA" target="_blank" rel="noopener">
+<div><b>Matheus Brayan</b><div style="color:var(--mut)" data-t="matheus"></div></div>
+<div class="num"><b data-n="9" data-suf=" mil h">9 mil h</b></div>
+</a>
+<a class="ret" href="https://youtu.be/eGYb_Jd0siA" target="_blank" rel="noopener"><div class="ring"><b data-n="67" data-suf="%">67%</b></div><span data-t="ret"></span></a>
+<h3 style="text-align:center;margin:28px 0 0">Instagram · SAW Escola</h3>
+<div class="kpis k3">
+<div tabindex="0"><b data-n="260" data-suf=" mil+">260 mil+</b><span data-t="kv"></span><i class="bar"></i></div>
+<div tabindex="0"><b data-n="450" data-suf="+">450+</b><span data-t="ki"></span><i class="bar"></i></div>
+<div tabindex="0"><b data-n="6" data-suf=" mil+">6 mil+</b><span data-t="kpf"></span><i class="bar"></i></div>
+</div>
+<div class="charts one"><figure class="chart" data-k="ig"><figcaption><span data-t="c3t"></span><span class="big"><b data-n="4" data-suf=" picos">4 picos</b><em data-t="c3p"></em></span></figcaption><div class="plot"></div></figure></div>
+<p class="src" data-t="fonteig"></p>
+</section>
+
+<section id="contact"><h2 data-t="storyT"></h2>
+<p class="story" data-t="story"></p>
+<div class="contact">
+<a class="btn" id="wa" href="https://wa.me/558587082006" target="_blank" rel="noopener">WhatsApp</a>
+<a class="btn" id="mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=jonatha.arty@gmail.com" target="_blank" rel="noopener">Gmail</a>
+<button class="btn" id="copy" type="button" style="border:0;cursor:pointer;font:inherit"></button>
+<a class="btn alt" href="https://www.instagram.com/jonath.sales/" target="_blank" rel="noopener">Instagram</a>
+<a class="btn alt" href="https://www.behance.net/jonathadesouza" target="_blank" rel="noopener">Behance</a>
+</div>
+<p style="text-align:center;font-size:13px;color:var(--mut);margin-top:14px">WhatsApp Business +55 85 8708-2006</p>
+</section>
+</main>
+<script>
+const T={
+es:{mBA:"Antes y después",baT:"Antes y después",baS:"Canal de YouTube de Matheus Brayan",baB:"ANTES · sin mí",baBs:"suscriptores",baA:"DESPUÉS · conmigo",baAs:"suscriptores",baV:"visualizaciones acumuladas",baP:"pico de audiencia mensual",baD:"días de trabajo",baPlay:"▶ Ver de nuevo",c1t:"Visualizaciones por día",c1p:"pico en un solo día",c2t:"Audiencia mensual",c2p:"en el punto más alto",c3t:"Visualizaciones por día",c3p:"de alcance en 60 días",fonte:"Datos de YouTube Studio",fonteig:"Datos de Instagram Insights, curva relativa",mBiz:"Empresarial",aAll:"Todo",aBiz:"Empresarial",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'seguidores nuevos',kpf:'visitas al perfil',kt:'publicación más vista',kp:'personas al mes en el pico',ret:'seguían viendo después de 30 segundos en "Fui na maior feira de food service do mundo" ▶',kv:"visualizaciones",kh:"horas vistas",ks:"suscriptores nuevos",brands:"Videos para Baly y iFood",mShorts:"Shorts",mLongs:"Largos",mArt:"Artes",mContact:"Contacto",role:"Editor de video y diseñador para creadores",see:"Ver portafolio",shorts:"Empresarial · Reels y Shorts",longs:"Empresarial · Videos largos",thumbs:"Miniaturas y artes",design:"Diseño e identidad visual",clients:"Clientes",matheus:"YouTube: horas de video vistas por la audiencia",storyT:"Mi historia",story:"Soy Jonatha, editor de video y diseñador de Fortaleza, Brasil. Trabajé en el equipo de SAW Escola con videos, miniaturas y piezas para redes. Hoy edito para streamers, un servidor de GTA RP y un perfil de viajes. Envíame un video tuyo y hablamos."},
+en:{mBA:"Before and after",baT:"Before and after",baS:"Matheus Brayan's YouTube channel",baB:"BEFORE · without me",baBs:"subscribers",baA:"AFTER · with me",baAs:"subscribers",baV:"total views",baP:"monthly audience peak",baD:"days of work",baPlay:"▶ Watch again",c1t:"Views per day",c1p:"peak in a single day",c2t:"Monthly audience",c2p:"at its highest",c3t:"Views per day",c3p:"of reach in 60 days",fonte:"Data from YouTube Studio",fonteig:"Data from Instagram Insights, relative curve",mBiz:"Business",aAll:"All",aBiz:"Business",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'new followers',kpf:'profile visits',kt:'top post views',kp:'monthly viewers at peak',ret:'were still watching after 30 seconds in "Fui na maior feira de food service do mundo" ▶',kv:"views",kh:"hours watched",ks:"new subscribers",brands:"Videos for Baly and iFood",mShorts:"Shorts",mLongs:"Long",mArt:"Art",mContact:"Contact",role:"Video editor and designer for creators",see:"See portfolio",shorts:"Business · Reels and Shorts",longs:"Business · Long form videos",thumbs:"Thumbnails and artwork",design:"Design and visual identity",clients:"Clients",matheus:"YouTube: hours of video watched by the audience",storyT:"My story",story:"I'm Jonatha, a video editor and designer from Fortaleza, Brazil. I worked on the SAW Escola team with videos, thumbnails and social media pieces. Today I edit for streamers, a GTA RP server and a travel profile. Send me one of your videos and let's talk."},
+pt:{mBA:"Antes e depois",baT:"Antes e depois",baS:"Canal do Matheus Brayan no YouTube",baB:"ANTES · sem mim",baBs:"inscritos",baA:"DEPOIS · comigo",baAs:"inscritos",baV:"visualizações acumuladas",baP:"pico do público mensal",baD:"dias de trabalho",baPlay:"▶ Ver de novo",c1t:"Visualizações por dia",c1p:"pico em um único dia",c2t:"Público mensal",c2p:"no ponto mais alto",c3t:"Visualizações por dia",c3p:"de alcance em 60 dias",fonte:"Dados do YouTube Studio",fonteig:"Dados do Instagram Insights, curva relativa",mBiz:"Empresarial",aAll:"Tudo",aBiz:"Empresarial",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'seguidores novos',kpf:'visitas ao perfil',kt:'no post mais visto',kp:'pessoas por mês no auge',ret:'ainda assistindo depois de 30 segundos em "Fui na maior feira de food service do mundo" ▶',kv:"visualizações",kh:"horas assistidas",ks:"inscritos novos",brands:"Edições para Baly e iFood",mShorts:"Shorts",mLongs:"Longos",mArt:"Artes",mContact:"Contato",role:"Editor de vídeo e designer para criadores",see:"Ver portfólio",shorts:"Empresarial · Reels e Shorts",longs:"Empresarial · Vídeos longos",thumbs:"Thumbs e artes",design:"Design e identidade visual",clients:"Clientes",matheus:"YouTube: horas de vídeo assistidas pelo público",storyT:"Minha história",story:"Sou o Jonatha, editor de vídeo e designer de Fortaleza. Trabalhei no time da SAW Escola com vídeos, thumbs e peças para redes. Hoje edito para streamers, um servidor de GTA RP e um perfil de viagens. Me manda um vídeo seu e a gente conversa."}};
+const W={es:"Hola Jonatha, vi tu portafolio y quiero hablar contigo.",en:"Hi Jonatha, I saw your portfolio and I'd like to talk.",pt:"Oi Jonatha, vi seu portfólio e quero conversar."};
+function setLang(l){document.getElementById("wa").href="https://wa.me/558587082006?text="+encodeURIComponent(W[l]);document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+const n=navigator.language.slice(0,2);setLang(T[n]?n:'es');
+
+const CL={'JYOg5F70v_s':'#2fbf6b','dbuIsVG-42s':'#e3a72f','lDhLR6oWsjk':'#ea1d2c','4KpucO_74xQ':'#6a5cff','G01T1mB_gj4':'#3b8ed0','gco8EJUMpqM':'#b3162f','c9v73PibDOU':'#c0182b','bctReypQE_4':'#d12b2f','107g4lQ2aXA':'#c8434d','gwjDQpfOifk':'#e0141c','eGYb_Jd0siA':'#d42b2b','50i56p9cJp8':'#1d86d6','VmsIFzl2D7A':'#cf1020'};
+const WC={'Panela':'#ff5a1f','Delivery Move':'#e0662f','Map':'#ebb669','Scalix':'#d63aa8','Diego Vicente':'#7a3cf0','Viviani Veloso':'#d49560'};
+document.querySelectorAll('[data-ids]').forEach(g=>g.dataset.ids.split(',').forEach(id=>{
+  const b=document.createElement('button');b.className='v';b.dataset.c=CL[id]||'';b.style.setProperty('--c',CL[id]||'#23874c');b.setAttribute('aria-label','Play video');
+  const i=new Image();i.alt='';i.loading='lazy';const hq=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  i.onerror=()=>{i.onerror=null;i.src=hq};i.src=`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+  b.append(i);
+  b.onclick=()=>{if(b.classList.contains('on'))return;b.classList.add('on');
+    b.innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>`};
+  g.append(b)}));
+
+const base='https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/';
+[['Panela','a41396254142879.Y3JvcCwxMzgwLDEwODAsMjcwLDA.jpg'],
+['Delivery Move','0f0426241993227.Y3JvcCwyNDU3LDE5MjEsMCw2NTM3.jpg'],
+['Map','639530241991959.Y3JvcCwxMzE3LDEwMzAsMCwxMDAzNw.jpg'],
+['Scalix','7f1162241990011.Y3JvcCwzNTA3LDI3NDMsMCwxMDQ.png'],
+['Diego Vicente','ef05ac241988715.Y3JvcCwzNTA3LDI3NDMsMCwxMDQ.png'],
+['Viviani Veloso','8fd038241528977.Y3JvcCwzNTA3LDI3NDMsMCwxMDQ.png']].forEach(([a,f])=>{
+  document.getElementById('works').insertAdjacentHTML('beforeend',`<figure><img loading="lazy" src="${base+f}" alt="${a}"><figcaption>${a}</figcaption></figure>`)});
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// prévia muda ao passar o mouse
+if(matchMedia('(hover:hover)').matches&&!calm)document.querySelectorAll('.v').forEach(b=>{
+  const id=b.querySelector('img').src.split('/')[4];let t,f;
+  const stop=()=>{clearTimeout(t);f&&f.remove();f=null};
+  b.addEventListener('mouseenter',()=>{if(b.classList.contains('on'))return;t=setTimeout(()=>{f=document.createElement('iframe');f.className='pv';f.tabIndex=-1;f.title='';f.allow='autoplay';f.src=`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0`;b.append(f)},500)});
+  b.addEventListener('mouseleave',stop);b.addEventListener('click',()=>clearTimeout(t))});
+// artes em tela cheia
+const box=document.getElementById('box'),big=box.querySelector('img'),arts=[...document.querySelectorAll('.wide figure img')];let k=0;
+const show=i=>{k=(i+arts.length)%arts.length;big.src=arts[k].src;big.alt=arts[k].alt};
+arts.forEach((a,i)=>{const f=a.parentElement;f.tabIndex=0;const o=()=>{show(i);box.showModal()};f.onclick=o;f.onkeydown=e=>{if(e.key==='Enter')o()}});
+document.getElementById('bx').onclick=()=>box.close();document.getElementById('bp').onclick=()=>show(k-1);document.getElementById('bn').onclick=()=>show(k+1);
+box.onclick=e=>{if(e.target===box)box.close()};
+box.onkeydown=e=>{if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)};
+// projeto abre na lateral com todas as artes
+const M='https://mir-s3-cdn-cf.behance.net/project_modules/',P={
+'Panela':['1400_webp/a2041e254142879.6a7b80e292af4.jpg','1400_webp/2a872c254142879.6a7b80e2e89b6.png','1400_webp/aabb6f254142879.6a7b80e356803.png','1400_webp/a675ea254142879.6a7b80e3bedb5.png','1400_webp/f8cc79254142879.6a7b80e447391.png'],
+'Delivery Move':['1400_webp/d43bef241993227.69643ce30ce42.jpg'],
+'Map':['max_1200_webp/9d8d33241991959.696431242c837.jpg'],
+'Scalix':['max_1200_webp/1f1419241990011.696425c65a84e.jpg'],
+'Diego Vicente':['1400_webp/5e5472241988715.6964159810710.jpg'],
+'Viviani Veloso':['1400_webp/ae735f241528977.695aa1645f678.png','1400_webp/66431c241528977.695aa1645ff4a.png']};
+const side=document.getElementById('side');
+document.querySelectorAll('#works figure').forEach(f=>{const name=f.querySelector('figcaption').textContent;f.dataset.c=WC[name]||'';f.style.setProperty('--c',WC[name]||'#23874c');f.tabIndex=0;f.style.cursor='pointer';
+  const o=()=>{document.getElementById('sideT').textContent=name;side.querySelector('.imgs').innerHTML=P[name].map(u=>`<img src="${M+u}" alt="${name}">`).join('');side.showModal();side.scrollTop=0};
+  f.onclick=o;f.onkeydown=e=>{if(e.key==='Enter')o()}});
+side.querySelector('button').onclick=()=>side.close();side.onclick=e=>{if(e.target===side)side.close()};
+// entrada das seções, menu ativo, contador
+const num=document.querySelector('.num');let counted=false;
+function count(){return;if(counted||calm)return;counted=true;const t0=performance.now();(function f(t){const p=Math.max(0,Math.min(1,(t-t0)/1600));num.textContent='200 → '+(p<1?Math.round(200+4800*p).toLocaleString('pt-BR'):'5K');if(p<1)requestAnimationFrame(f)})(t0)}
+const links=[...document.querySelectorAll('#menu a')];
+document.body.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='clients')count()}}),{threshold:.08});
+const secs=[...document.querySelectorAll('section')];secs.forEach(x=>io.observe(x));
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('bar').style.width=scrollY/(h.scrollHeight-innerHeight)*100+'%';
+  let c='';secs.forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.4&&x.id)c=x.id});links.forEach(a=>a.classList.toggle('cur',a.hash==='#'+c))},{passive:true});
+if(!calm)addEventListener('pointermove',e=>{document.body.style.setProperty('--x',e.clientX+'px');document.body.style.setProperty('--y',e.clientY+'px')},{passive:true});
+
+const cp=document.getElementById('copy'),CT={es:['Copiar correo','¡Copiado!'],en:['Copy email','Copied!'],pt:['Copiar e-mail','Copiado!']};
+function cpl(){cp.textContent=CT[document.documentElement.lang]?CT[document.documentElement.lang][0]:CT.es[0]}
+cp.onclick=async()=>{try{await navigator.clipboard.writeText('jonatha.arty@gmail.com')}catch(e){const t=document.createElement('textarea');t.value='jonatha.arty@gmail.com';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}cp.textContent=(CT[document.documentElement.lang]||CT.es)[1];setTimeout(cpl,2000)};
+cpl();new MutationObserver(cpl).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
+// contadores 0 -> valor certo, brilho, inclinação e repetir ao clicar
+(function(){
+const ease=t=>t>=1?1:1-Math.pow(2,-10*t);
+function F(el,x){return el.dataset.fmt==='mi'?(x>=1000?'1 mi':x+' mil'):x+(el.dataset.suf||'')}
+function run(el,dur){const n=+el.dataset.n,suf=el.dataset.suf||'',host=el.closest('.kpis div,.ret,.chart,.client'),bar=host&&host.querySelector('.bar'),ring=el.closest('.ring');
+  if(calm){el.textContent=F(el,n);if(bar)bar.style.width='100%';if(ring)ring.style.setProperty('--p',n);return}
+  el.classList.remove('done');const t0=performance.now();
+  (function f(t){const p=Math.min(1,(t-t0)/dur),v=ease(p);el.textContent=F(el,Math.round(n*v));if(bar)bar.style.width=v*100+'%';if(ring)ring.style.setProperty('--p',n*v);
+    if(p<1)requestAnimationFrame(f);else{void el.offsetWidth;el.classList.add('done')}})(t0)}
+const els=[...document.querySelectorAll('[data-n]')];
+if(!calm)els.forEach(el=>{el.textContent=F(el,0);const r=el.closest('.ring');if(r)r.style.setProperty('--p',0)});
+const seen=new Set();
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target.querySelector('[data-n]');if(!el||seen.has(el))return;seen.add(el);
+  const i=[...e.target.parentElement.children].indexOf(e.target);setTimeout(()=>run(el,2200),i*160)}),{threshold:.5});
+els.forEach(el=>{const h=el.closest('.kpis div,.ret,.chart,.client');io2.observe(h);h.addEventListener('click',ev=>{if(h.tagName!=='A'){run(el,1800)}else if(ev.target.closest('.ring')){ev.preventDefault();run(el,1800)}});h.addEventListener('keydown',ev=>{if(ev.key==='Enter')run(el,1800)})});
+if(matchMedia('(hover:hover)').matches&&!calm)document.querySelectorAll('.kpis div,.ret').forEach(h=>{
+  h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;h.style.setProperty('--mx',x*100+'%');h.style.setProperty('--my',y*100+'%');h.style.transform=`perspective(700px) rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg) translateY(-3px)`});
+  h.addEventListener('pointerleave',()=>{h.style.transform=''})});
+const nm=document.querySelector('.num');if(nm)nm.onclick=()=>{counted=false;count()};
+})();
+
+// fundo muda para a cor do cliente
+(function(){
+const tint=document.getElementById('tint');let cur=null;
+function on(el){const c=el.dataset.c;if(!c)return;cur=el;const r=el.getBoundingClientRect();
+  tint.style.setProperty('--tc',c);tint.style.setProperty('--tx',Math.min(100,Math.max(0,(r.left+r.width/2)/innerWidth*100))+'%');tint.style.setProperty('--ty',Math.min(100,Math.max(0,(r.top+r.height/2)/innerHeight*100))+'%');
+  document.body.classList.add('tinted')}
+function off(el){if(cur===el||!el){cur=null;document.body.classList.remove('tinted')}}
+const cards=[...document.querySelectorAll('[data-c]')].filter(e=>e.dataset.c);
+if(matchMedia('(hover:hover)').matches){cards.forEach(e=>{e.addEventListener('pointerenter',()=>on(e));e.addEventListener('pointerleave',()=>off(e));e.addEventListener('focus',()=>on(e));e.addEventListener('blur',()=>off(e))});
+  addEventListener('scroll',()=>{if(cur)on(cur)},{passive:true})}
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');on(e.target)}else{e.target.classList.remove('lit');off(e.target)}}),{threshold:.75});cards.forEach(e=>io.observe(e))}
+})();
+
+// filtro de áreas
+(function(){const bs=[...document.querySelectorAll('.areas button')];
+bs.forEach(b=>b.onclick=()=>{const a=b.dataset.a;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('section[data-area]').forEach(sc=>{const show=a==='all'||sc.dataset.area===a;sc.hidden=!show;if(show){sc.classList.remove('in');void sc.offsetWidth;sc.classList.add('in')}});
+ const first=document.querySelector('section[data-area]:not([hidden])');if(first&&a!=='all')first.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})})})();
+
+// gráficos desenhados com os dados reais do período
+(function(){
+const D={"views": {"v": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1.0, 5.8, 14.8, 47.3, 56.9, 103.8, 202.4, 90.0, 82.8, 65.3, 34.7, 26.3, 25.7, 15.4, 21.4, 26.3, 27.5, 21.4, 27.5, 29.9, 9.4, 6.4, 8.8, 10.6, 6.4, 5.2, 2.8, 2.8, 1.0, 2.2, 11.8], "ymax": 220, "ticks": [0, 100, 200], "unit": "mil"}, "aud": {"v": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8.0, 29.5, 50.9, 93.8, 179.5, 230.4, 257.1, 294.6, 308.0, 321.4, 332.1, 337.5, 348.2, 356.2, 367.0, 380.4, 393.8, 409.8, 412.5, 417.9, 417.9, 423.2, 423.2, 425.9, 428.6, 428.6, 428.6, 428.6, 428.6], "ymax": 470, "ticks": [0, 200, 400], "unit": "mil"}, "ig": {"v": [9.0, 8.0, 5.8, 5.1, 6.2, 9.1, 30.9, 49.3, 50.9, 33.6, 14.2, 10.5, 6.7, 15.6, 24.0, 32.2, 31.5, 31.3, 50.9, 70.4, 90.0, 90.0, 63.1, 36.2, 9.3, 9.3, 9.3, 9.5, 9.8, 10.0, 9.8, 9.1, 10.2, 26.4, 45.8, 55.3, 50.9, 43.8, 33.8, 22.0, 9.3, 8.4, 7.6, 8.0, 6.7, 6.2, 4.9, 4.4, 4.9, 6.2, 6.2, 5.3, 4.9, 24.7, 39.1, 52.6, 49.1, 45.6, 33.8, 24.4], "ymax": 105, "ticks": [], "rel": 1}};
+const U={es:{views:'visualizaciones',aud:'personas'},en:{views:'views',aud:'people'},pt:{views:'visualizações',aud:'pessoas'}};
+const fmt=d=>{const t=new Date(2026,8,22+d);return String(t.getDate()).padStart(2,'0')+'/'+String(t.getMonth()+1).padStart(2,'0')};
+document.querySelectorAll('.chart').forEach(f=>{
+  const k=f.dataset.k,c=D[k],v=c.v,n=v.length,W=480,H=250,L=c.rel?14:50,R=14,T=22,B=34,pw=W-L-R,ph=H-T-B;
+  const X=i=>L+i*pw/(n-1),Y=x=>T+ph-x/c.ymax*ph;
+  let pts=v.map((x,i)=>[X(i),Y(x)]),line='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),area=line+'L'+X(n-1)+' '+(T+ph)+'L'+X(0)+' '+(T+ph)+'Z';
+  const mi=v.indexOf(Math.max(...v)),id='g'+k;
+  let g='';(c.ticks||[]).forEach(t=>{g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end">${t?t+' '+c.unit:'0'}</text>`});
+  if(!c.ticks.length)g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${T+ph}" y2="${T+ph}"/>`;
+  const xl=[0,Math.round((n-1)/2),n-1].map((i,j)=>`<text x="${X(i)}" y="${H-8}" text-anchor="${j==0?'start':j==2?'end':'middle'}">${fmt(i)}</text>`).join('');
+  f.querySelector('.plot').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fae6e" stop-opacity=".45"/><stop offset="1" stop-color="#3fae6e" stop-opacity="0"/></linearGradient></defs>${g}${xl}<path class="ar" d="${area}" fill="url(#${id})"/><path class="ln" d="${line}"/><g class="pk"><circle cx="${X(mi)}" cy="${Y(v[mi])}" r="5" fill="#fff"/><circle cx="${X(mi)}" cy="${Y(v[mi])}" r="5" fill="#3fae6e"/></g><g class="cur"><line class="gl" style="stroke:#3fae6e" y1="${T}" y2="${T+ph}"/><circle r="5" fill="#fff" stroke="#3fae6e" stroke-width="2"/></g></svg><div class="tip"></div>`;
+  const svg=f.querySelector('svg'),ln=f.querySelector('.ln');ln.style.setProperty('--len',Math.ceil(ln.getTotalLength())+2);
+  const cur=f.querySelector('.cur'),tip=f.querySelector('.tip');
+  function at(e){const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(n-1,Math.round((x-L)/pw*(n-1))));
+    cur.querySelector('line').setAttribute('x1',X(i));cur.querySelector('line').setAttribute('x2',X(i));const dot=cur.querySelector('circle');dot.setAttribute('cx',X(i));dot.setAttribute('cy',Y(v[i]));
+    const lang=document.documentElement.lang,lab=c.rel?'':' · '+Math.round(v[i])+' '+c.unit+' '+(U[lang]||U.es)[k];
+    const fr=f.getBoundingClientRect();tip.textContent=fmt(i)+lab;tip.style.left=(r.left-fr.left+Math.max(60,Math.min(r.width-60,X(i)/W*r.width)))+'px';tip.style.top=(r.top-fr.top+Y(v[i])/H*r.height)+'px'}
+  svg.addEventListener('pointermove',e=>{f.classList.add('touch');at(e)});svg.addEventListener('pointerleave',()=>f.classList.remove('touch'));
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){f.classList.add('go');o.disconnect()}}),{threshold:.4}).observe(f);
+});
+})();
+
+// antes e depois: cursor no tempo, números reais acumulados
+(function(){
+const CUM=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9, 6.3, 20.1, 64.2, 117.2, 213.9, 402.4, 486.2, 563.3, 624.1, 656.5, 681.0, 704.9, 719.2, 739.2, 763.7, 789.3, 809.2, 834.8, 862.7, 871.4, 877.4, 885.6, 895.5, 901.4, 906.3, 908.9, 911.5, 912.4, 914.5, 925.5, 935.9, 943.5, 944.5, 945.4, 946.9, 948.9, 950.4, 951.9, 954.0, 954.3, 954.7, 955.1, 955.4, 955.8, 956.7, 961.6, 970.3, 979.7, 990.7, 1011.1, 1017.7, 1021.4, 1025.1, 1029.4],PK=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 30, 51, 94, 180, 230, 257, 295, 308, 321, 332, 338, 348, 356, 367, 380, 394, 410, 412, 418, 418, 423, 423, 426, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429],N=CUM.length,START=14;
+const W=640,H=300,L=52,R=16,T=26,B=36,pw=W-L-R,ph=H-T-B,YM=1150;
+const X=i=>L+i*pw/(N-1),Y=x=>T+ph-x/YM*ph;
+const fmt=d=>{const t=new Date(2026,8,22+d);return String(t.getDate()).padStart(2,'0')+'/'+String(t.getMonth()+1).padStart(2,'0')};
+const fv=x=>x>=1000?'1 mi':x>=1?Math.round(x)+' mil':'0';
+const line='M'+CUM.map((c,i)=>X(i).toFixed(1)+' '+Y(c).toFixed(1)).join('L');
+const box=document.querySelector('.ba-chart .plot');
+box.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><clipPath id="baClip"><rect id="baC" x="${L}" y="0" width="0" height="${H}"/></clipPath><linearGradient id="baG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fae6e" stop-opacity=".5"/><stop offset="1" stop-color="#3fae6e" stop-opacity="0"/></linearGradient></defs>
+<rect x="${L}" y="${T}" width="${X(START)-L}" height="${ph}" fill="rgba(255,255,255,.05)"/><rect x="${X(START)}" y="${T}" width="${W-R-X(START)}" height="${ph}" fill="rgba(63,174,110,.07)"/>
+${[0,500,1000].map(t=>`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end">${t==0?'0':t==500?'500 mil':'1 mi'}</text>`).join('')}
+<line x1="${X(START)}" x2="${X(START)}" y1="${T}" y2="${T+ph}" stroke="#3fae6e" stroke-dasharray="3 4" opacity=".8"/>
+<text class="tagb" x="${L+8}" y="${T+16}">${document.querySelector('#baB small').textContent}</text><text class="taga" x="${W-R-8}" y="${T+16}" text-anchor="end">${document.querySelector('#baA small').textContent}</text>
+<text x="${L}" y="${H-10}">${fmt(0)}</text><text x="${W-R}" y="${H-10}" text-anchor="end">${fmt(N-1)}</text>
+<path class="ghost" d="${line}"/><g clip-path="url(#baClip)"><path d="${line}L${X(N-1)} ${T+ph}L${X(0)} ${T+ph}Z" fill="url(#baG)"/><path class="live" d="${line}"/></g>
+<g id="baH"><line id="baHl" y1="${T}" y2="${T+ph}" stroke="#fff" opacity=".5"/><circle id="baHc" r="7" fill="#fff" stroke="#3fae6e" stroke-width="3"/></g></svg>`;
+const svg=box.querySelector('svg'),clip=document.getElementById('baC'),hl=document.getElementById('baHl'),hc=document.getElementById('baHc'),rng=document.getElementById('baR');
+const bV=document.getElementById('baV'),bP=document.getElementById('baP'),bD=document.getElementById('baD'),cB=document.getElementById('baB'),cA=document.getElementById('baA');
+function upd(p){const i=Math.max(0,Math.min(N-1,p)),k=Math.floor(i),fr=i-k,c=CUM[k]+((CUM[Math.min(N-1,k+1)]||CUM[k])-CUM[k])*fr,pk=PK[Math.round(i)];
+  clip.setAttribute('width',X(i)-L);hl.setAttribute('x1',X(i));hl.setAttribute('x2',X(i));hc.setAttribute('cx',X(i));hc.setAttribute('cy',Y(c));rng.value=i;
+  bV.textContent=fv(c);bP.textContent=fv(pk);bD.textContent=Math.max(0,Math.round(i-START));
+  const after=i>=START+6;cA.classList.toggle('on',after);cB.classList.toggle('on',!after)}
+let raf=0;function play(){cancelAnimationFrame(raf);const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(calm){upd(N-1);return}
+  const t0=performance.now(),D=6500;(function f(t){const p=Math.min(1,(t-t0)/D),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;upd(e*(N-1));if(p<1)raf=requestAnimationFrame(f)})(t0)}
+function drag(e){cancelAnimationFrame(raf);const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;upd((x-L)/pw*(N-1))}
+svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);drag(e);svg.onpointermove=drag});svg.addEventListener('pointerup',()=>{svg.onpointermove=null});
+rng.addEventListener('input',()=>{cancelAnimationFrame(raf);upd(+rng.value)});
+document.getElementById('baPlay').onclick=play;upd(0);
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();setTimeout(play,500)}}),{threshold:.35}).observe(document.getElementById('ba'));
+})();
+</script>
+</body>
+</html>
