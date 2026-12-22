@@ -46,16 +46,18 @@ figcaption{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
 .chips span{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px;color:var(--mut)}
 .story{text-align:center;max-width:640px;margin:0 auto;color:var(--mut)}
-.contact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-.contact .alt{background:none;color:var(--txt);border:1px solid var(--line)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:24px auto 0}.contact .btn{text-align:center;min-height:46px;padding:12px 10px}#wa{grid-column:1/-1;font-size:17px;min-height:54px;padding:15px}
+.contact .alt,#mail,#copy{background:none!important;color:var(--txt);border:1px solid var(--line)!important}
+.hsub{max-width:560px;text-align:center;color:var(--txt);font-size:17px;line-height:1.5;margin:20px 0 4px}.hcta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}.hcta .alt{background:none;color:var(--txt);border:1px solid var(--line)}
+#waf{opacity:0;pointer-events:none;transition:opacity .3s;position:fixed;right:14px;bottom:14px;z-index:30;box-shadow:0 8px 30px -6px rgba(0,0,0,.7)}#waf.on{opacity:1;pointer-events:auto}@media(min-width:900px){#waf{display:none}}main{padding-bottom:96px}
 @media(max-width:760px){.shorts{grid-template-columns:repeat(2,1fr)}.longs,.wide{grid-template-columns:1fr}.works{grid-template-columns:repeat(2,1fr)}section{padding:18px}}
 @media(max-width:480px){.id{flex-direction:column;text-align:center;padding:24px;gap:12px}h1{font-size:26px}.works{grid-template-columns:1fr}}
 #bar{position:fixed;left:0;top:0;height:3px;background:var(--acc);width:0;z-index:30}
-#menu{position:sticky;top:10px;z-index:20;display:flex;gap:4px;justify-content:center;width:max-content;max-width:100%;margin:28px auto 0;padding:6px;background:rgba(20,20,25,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;overflow-x:auto}
+#menu{position:sticky;top:10px;z-index:20;display:flex;gap:4px;justify-content:center;width:max-content;max-width:100%;margin:28px auto 0;padding:6px;background:rgba(18,18,24,.96);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:99px;overflow-x:auto}
 #menu a{color:var(--mut);text-decoration:none;font-size:13px;padding:6px 14px;border-radius:99px;white-space:nowrap}
 #menu a.cur{background:var(--acc);color:#fff;font-weight:600}
-section{scroll-margin-top:70px}
-.js section{opacity:0;transform:translateY(40px);transition:opacity .6s,transform .6s,background .6s}
+section{scroll-margin-top:84px}
+.js section{opacity:0;transform:translateY(24px);transition:opacity .4s,transform .4s,background .6s}
 .js section.in{opacity:1;transform:none}
 body::before{content:"";position:fixed;left:var(--x,-999px);top:var(--y,-999px);width:520px;height:520px;margin:-260px;background:radial-gradient(circle,rgba(35,135,76,.16),transparent 65%);pointer-events:none;z-index:0}
 main{position:relative;z-index:1}
@@ -105,15 +107,15 @@ figure{cursor:zoom-in;transition:transform .2s}figure:hover{transform:scale(1.03
 .ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--card)}
 .ring b{position:relative;font-size:26px;font-variant-numeric:tabular-nums}
 .num{cursor:pointer}
-.kpis.k3{grid-template-columns:repeat(3,1fr)}
+.kpis.k3{grid-template-columns:repeat(3,1fr)}.kpis.k3 b{white-space:nowrap;font-size:clamp(20px,6vw,30px)}.kpis.k3 span{display:block;line-height:1.3}
 @media(max-width:620px){.kpis.k3{grid-template-columns:repeat(3,1fr);gap:8px}.kpis.k3 div{padding:12px 6px}}
 @property --tc{syntax:'<color>';inherits:true;initial-value:#0b0b0f}
 @property --tx{syntax:'<percentage>';inherits:true;initial-value:50%}
 @property --ty{syntax:'<percentage>';inherits:true;initial-value:40%}
-#tint{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;overflow:hidden;
+#tint{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;filter:saturate(.65);overflow:hidden;
  transition:opacity .7s ease,--tc .7s ease,--tx .9s cubic-bezier(.2,.8,.2,1),--ty .9s cubic-bezier(.2,.8,.2,1);
  background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px) 0 0/24px 24px,radial-gradient(95% 85% at var(--tx) var(--ty),var(--tc) 0%,color-mix(in srgb,var(--tc) 42%,#0b0b0f) 48%,#0b0b0f 100%)}
-#tint::after{content:"";position:absolute;inset:-20%;background:radial-gradient(38% 38% at var(--tx) var(--ty),rgba(255,255,255,.16),transparent 70%);animation:breath 3.2s ease-in-out infinite}
+#tint::after{content:"";position:absolute;inset:-20%;background:radial-gradient(38% 38% at var(--tx) var(--ty),rgba(255,255,255,.08),transparent 70%);animation:breath 3.2s ease-in-out infinite}
 @keyframes breath{50%{transform:scale(1.22);opacity:.55}}
 body.tinted #tint{opacity:1}
 body.tinted section{background:rgba(12,12,16,.5);backdrop-filter:blur(8px)}
@@ -131,21 +133,21 @@ section[hidden]{display:none}
 .ba-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;opacity:.45;transform:scale(.97);transition:all .5s ease}
 .ba-card.b.on{opacity:1;transform:none;border-color:#6b6b78;box-shadow:0 10px 40px -16px #6b6b78}
 .ba-card.a.on{opacity:1;transform:none;border-color:var(--acc);box-shadow:0 10px 50px -12px rgba(63,174,110,.7)}
-.ba-card small{display:block;font-size:12px;letter-spacing:.08em;color:var(--mut);font-weight:600}
+.ba-card small{display:block;font-size:12px;letter-spacing:.08em;color:#c4c4ce;font-weight:600}
 .ba-card b{display:block;font-size:clamp(30px,8vw,46px);line-height:1.15}
-.ba-card.a b{color:#3fae6e}.ba-card.b b{color:#a5a5b0}
+.ba-card.a b{color:#3fae6e}.ba-card.b b{color:#c4c4ce}
 .ba-card span{font-size:13px;color:var(--mut)}
 .ba-chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 8px}
 .ba-chart svg{width:100%;height:auto;display:block;touch-action:none;cursor:ew-resize}
-.ba-chart text{fill:#a5a5b0;font-size:13px;font-family:Poppins,system-ui,sans-serif}
+.ba-chart text{fill:#c4c4ce;font-size:20px;font-family:Poppins,system-ui,sans-serif}
 .ba-chart .gl{stroke:rgba(255,255,255,.08)}
 .ba-chart .ghost{fill:none;stroke:rgba(255,255,255,.16);stroke-width:2;stroke-dasharray:4 5}
 .ba-chart .live{fill:none;stroke:#3fae6e;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(63,174,110,.7))}
-.ba-chart .tagb{fill:#a5a5b0;font-weight:600;font-size:12px;letter-spacing:.08em}.ba-chart .taga{fill:#3fae6e;font-weight:600;font-size:12px;letter-spacing:.08em}
+.ba-chart .tagb{fill:#c4c4ce;font-weight:600;font-size:17px;letter-spacing:.08em}.ba-chart .taga{fill:#3fae6e;font-weight:600;font-size:17px;letter-spacing:.08em}
 .ba-chart input[type=range]{width:100%;margin:6px 0 0;accent-color:#3fae6e;cursor:pointer}
 .ba-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
-.ba-kpis div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.ba-kpis b{display:block;font-size:clamp(20px,5.5vw,34px);color:#3fae6e;font-variant-numeric:tabular-nums}
+.ba-kpis div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 6px;text-align:center}
+.ba-kpis b{white-space:nowrap;display:block;font-size:clamp(17px,5vw,32px);color:#3fae6e;font-variant-numeric:tabular-nums}
 .ba-kpis span{font-size:13px;color:var(--mut)}
 .ba-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #baPlay{font:inherit;font-weight:600;color:#fff;background:var(--acc);border:0;border-radius:99px;padding:10px 22px;cursor:pointer;transition:transform .2s,box-shadow .2s}
@@ -160,7 +162,7 @@ section[hidden]{display:none}
 .chart .big em{display:block;font-style:normal;font-size:12px;font-weight:400;color:var(--mut)}
 .chart svg{width:100%;height:auto;display:block;overflow:visible;touch-action:pan-y}
 .chart .gl{stroke:rgba(255,255,255,.08);stroke-width:1}
-.chart text{fill:#a5a5b0;font-size:14px;font-family:Poppins,system-ui,sans-serif}
+.chart text{fill:#c4c4ce;font-size:17px;font-family:Poppins,system-ui,sans-serif}
 .chart .ln{fill:none;stroke:#3fae6e;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:var(--len,2000);stroke-dashoffset:var(--len,2000);transition:stroke-dashoffset 2.4s cubic-bezier(.4,.1,.2,1)}
 .chart.go .ln{stroke-dashoffset:0}
 .chart .ar{opacity:0;transition:opacity 1s 1.6s}.chart.go .ar{opacity:1}
@@ -171,7 +173,7 @@ section[hidden]{display:none}
 .chart:hover .cur,.chart.touch .cur{opacity:1}
 .tip{position:absolute;pointer-events:none;background:#0b0b0f;border:1px solid var(--acc);border-radius:8px;padding:4px 10px;font-size:12px;white-space:nowrap;opacity:0;transform:translate(-50%,-135%);transition:opacity .15s}
 .chart:hover .tip,.chart.touch .tip{opacity:1}
-.src{text-align:center;font-size:12px;color:var(--mut);margin:6px 0 0}
+.src{text-align:center;font-size:13px;color:#b5b5bf;margin:6px 0 0}
 @media(prefers-reduced-motion:reduce){.chart .ln,.chart .ar,.chart .pk{transition:none;stroke-dashoffset:0;opacity:1}.chart .pk circle:last-child{animation:none}}
 
 .hero{max-width:340px;margin:18px auto 26px}
@@ -199,17 +201,13 @@ section[hidden]{display:none}
 <div><h1>Jonatha Sales</h1><p data-t="role"></p></div>
 </div>
 <div class="wire"></div>
-<a class="btn" href="#brands" data-t="see"></a>
+<p class="hsub" data-t="hsub"></p>
+<div class="hcta"><a class="btn" id="wa2" href="https://wa.me/558587082006" target="_blank" rel="noopener" data-t="hwa"></a><a class="btn alt" href="#brands" data-t="see"></a></div>
 </header>
-<div id="menu"><a href="#ba" data-t="mBA"></a><a href="#brands" data-t="mBiz"></a><a href="#games" data-t="mGames"></a><a href="#longs" data-t="mLongs"></a><a href="#thumbs" data-t="mArt"></a><a href="#clients" data-t="clients"></a><a href="#contact" data-t="mContact"></a></div>
+<div id="menu"><a href="#brands" data-t="mReels"></a><a href="#ba" data-t="mBA"></a><a href="#games" data-t="mGames"></a><a href="#contact" data-t="mContact"></a></div>
 
-<section id="ba"><h2 data-t="baT"></h2><p class="basub" data-t="baS"></p>
-<div class="ba">
-<div class="ba-top"><div class="ba-card b on" id="baB"><small data-t="baB"></small><b>200</b><span data-t="baBs"></span></div><div class="ba-card a" id="baA"><small data-t="baA"></small><b data-t="n5">5 mil</b><span data-t="baAs"></span></div></div>
-<div class="ba-chart"><div class="plot"></div><input id="baR" type="range" min="0" max="69" value="0" step="0.1" aria-label="timeline"></div>
-<div class="ba-kpis"><div><b id="baV">1 mi</b><span data-t="baV"></span></div><div><b id="baP">429 mil</b><span data-t="baP"></span></div><div><b id="baD">55</b><span data-t="baD"></span></div></div>
-<div class="ba-foot"><button id="baPlay" type="button" data-t="baPlay"></button><span class="src" data-t="fonte"></span></div>
-</div></section>
+
+
 
 <div class="areas" role="group"><button data-a="all" aria-pressed="true" data-t="aAll"></button><button data-a="biz" aria-pressed="false" data-t="aBiz"></button><button data-a="game" aria-pressed="false" data-t="aGame"></button></div>
 
@@ -219,6 +217,26 @@ section[hidden]{display:none}
 </div></section>
 
 <section id="shorts" data-area="biz"><h2 data-t="shorts"></h2><div class="grid shorts loops"><a class="lp" href="https://www.youtube.com/shorts/G01T1mB_gj4" target="_blank" rel="noopener" data-t-label="lpL"><video muted loop playsinline autoplay preload="metadata" poster="media/loop_G01T1mB_gj4.jpg" src="media/loop_G01T1mB_gj4.mp4" aria-hidden="true"></video></a><a class="lp" href="https://www.youtube.com/shorts/gco8EJUMpqM" target="_blank" rel="noopener" data-t-label="lpL"><video muted loop playsinline autoplay preload="metadata" poster="media/loop_gco8EJUMpqM.jpg" src="media/loop_gco8EJUMpqM.mp4" aria-hidden="true"></video></a><a class="lp" href="https://www.youtube.com/shorts/c9v73PibDOU" target="_blank" rel="noopener" data-t-label="lpL"><video muted loop playsinline autoplay preload="metadata" poster="media/loop_c9v73PibDOU.jpg" src="media/loop_c9v73PibDOU.mp4" aria-hidden="true"></video></a></div></section>
+
+<section id="ba"><h2 data-t="baT"></h2><p class="basub" data-t="baS"></p>
+<div class="ba">
+<div class="ba-top"><div class="ba-card b on" id="baB"><small data-t="baB"></small><b>200</b><span data-t="baBs"></span></div><div class="ba-card a" id="baA"><small data-t="baA"></small><b data-t="n5">5 mil</b><span data-t="baAs"></span></div></div>
+<div class="ba-chart"><div class="plot"></div><input id="baR" type="range" min="0" max="69" value="0" step="0.1" aria-label="timeline"></div>
+<div class="ba-kpis"><div><b id="baV">1 mi</b><span data-t="baV"></span></div><div><b id="baP">429 mil</b><span data-t="baP"></span></div><div><b data-n="9" data-suf=" mil h">9 mil h</b><span data-t="baD"></span></div></div>
+<div class="ba-foot"><button id="baPlay" type="button" data-t="baPlay"></button><span class="src" data-t="fonte"></span></div>
+</div></section>
+
+<section id="clients"><h2 data-t="moreT"></h2>
+<a class="ret" href="https://youtu.be/eGYb_Jd0siA" target="_blank" rel="noopener"><div class="ring"><b data-n="67" data-suf="%">67%</b></div><span data-t="ret"></span></a>
+<h3 style="text-align:center;margin:28px 0 0">Instagram · SAW Escola</h3>
+<div class="kpis k3">
+<div tabindex="0"><b data-n="260" data-suf=" mil+">260 mil+</b><span data-t="kv"></span><i class="bar"></i></div>
+<div tabindex="0"><b data-n="450" data-suf="+">450+</b><span data-t="ki"></span><i class="bar"></i></div>
+<div tabindex="0"><b data-n="6" data-suf=" mil+">6 mil+</b><span data-t="kpf"></span><i class="bar"></i></div>
+</div>
+<div class="charts one"><figure class="chart" data-k="ig"><figcaption><span data-t="c3t"></span></figcaption><div class="plot"></div></figure></div>
+<p class="src" data-t="fonteig"></p>
+</section>
 
 <section id="games" data-area="game"><h2 data-t="games"></h2>
 <figure class="hero"><div class="hv"><video id="heroV" src="media/antes_depois_reel.mp4" poster="media/antes_depois_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Antes e depois de edição de Reel"></video><button type="button" id="heroS" class="snd" aria-pressed="false"></button></div><figcaption><b data-t="heroT"></b><span data-t="heroS2"></span></figcaption></figure>
@@ -242,21 +260,6 @@ section[hidden]{display:none}
 <div class="grid works" id="works"></div>
 </section>
 
-<section id="clients"><h2 data-t="clients"></h2>
-<a class="client" href="https://www.youtube.com/watch?v=107g4lQ2aXA" target="_blank" rel="noopener">
-<div><b>Matheus Brayan</b><div style="color:var(--mut)" data-t="matheus"></div></div>
-<div class="num"><b data-n="9" data-suf=" mil h">9 mil h</b></div>
-</a>
-<a class="ret" href="https://youtu.be/eGYb_Jd0siA" target="_blank" rel="noopener"><div class="ring"><b data-n="67" data-suf="%">67%</b></div><span data-t="ret"></span></a>
-<h3 style="text-align:center;margin:28px 0 0">Instagram · SAW Escola</h3>
-<div class="kpis k3">
-<div tabindex="0"><b data-n="260" data-suf=" mil+">260 mil+</b><span data-t="kv"></span><i class="bar"></i></div>
-<div tabindex="0"><b data-n="450" data-suf="+">450+</b><span data-t="ki"></span><i class="bar"></i></div>
-<div tabindex="0"><b data-n="6" data-suf=" mil+">6 mil+</b><span data-t="kpf"></span><i class="bar"></i></div>
-</div>
-<div class="charts one"><figure class="chart" data-k="ig"><figcaption><span data-t="c3t"></span><span class="big"><b data-n="4" data-suf=" picos">4 picos</b><em data-t="c3p"></em></span></figcaption><div class="plot"></div></figure></div>
-<p class="src" data-t="fonteig"></p>
-</section>
 
 <section id="contact"><h2 data-t="storyT"></h2>
 <p class="story" data-t="story"></p>
@@ -269,14 +272,15 @@ section[hidden]{display:none}
 </div>
 <p style="text-align:center;font-size:13px;color:var(--mut);margin-top:14px">WhatsApp Business +55 85 8708-2006</p>
 </section>
+<a class="btn" id="waf" href="https://wa.me/558587082006" target="_blank" rel="noopener" data-t="hwa"></a>
 </main>
 <script>
 const T={
-es:{mBA:"Antes y después",baT:"Antes y después",baS:"Canal de YouTube de Matheus Brayan",baB:"ANTES · sin mí",baBs:"suscriptores",baA:"DESPUÉS · conmigo",baAs:"suscriptores",baV:"visualizaciones acumuladas",baP:"pico de audiencia mensual",baD:"días de trabajo",baPlay:"▶ Ver de nuevo",n5:"5 mil",heroT:"Antes y después de la edición",heroS2:"Material en bruto junto al Reel final (Reel empresarial, SAW Escola)",snd0:"Activar sonido",snd1:"Silenciar",lpL:"Ver el Reel completo",c1t:"Visualizaciones por día",c1p:"pico en un solo día",c2t:"Audiencia mensual",c2p:"en el punto más alto",c3t:"Visualizaciones por día",c3p:"de alcance en 60 días",fonte:"Datos de YouTube Studio",fonteig:"Datos de Instagram Insights, curva relativa",mBiz:"Empresarial",aAll:"Todo",aBiz:"Empresarial",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'seguidores nuevos',kpf:'visitas al perfil',kt:'publicación más vista',kp:'personas al mes en el pico',ret:'seguían viendo después de 30 segundos en "Fui na maior feira de food service do mundo" ▶',kv:"visualizaciones",kh:"horas vistas",ks:"suscriptores nuevos",brands:"Videos para Baly y iFood",mShorts:"Shorts",mLongs:"Largos",mArt:"Artes",mContact:"Contacto",role:"Editor de video y diseñador para creadores",see:"Ver portafolio",shorts:"Empresarial · Reels y Shorts",longs:"Empresarial · Videos largos",thumbs:"Miniaturas y artes",design:"Diseño e identidad visual",clients:"Clientes",matheus:"YouTube: horas de video vistas por la audiencia",storyT:"Mi historia",story:"Soy Jonatha, editor de video y diseñador de Fortaleza, Brasil. Trabajé en el equipo de SAW Escola con videos, miniaturas y piezas para redes. Hoy edito para streamers, un servidor de GTA RP y un perfil de viajes. Envíame un video tuyo y hablamos."},
-en:{mBA:"Before and after",baT:"Before and after",baS:"Matheus Brayan's YouTube channel",baB:"BEFORE · without me",baBs:"subscribers",baA:"AFTER · with me",baAs:"subscribers",baV:"total views",baP:"monthly audience peak",baD:"days of work",baPlay:"▶ Watch again",n5:"5K",heroT:"Before and after the edit",heroS2:"Raw footage next to the final Reel (business Reel, SAW Escola)",snd0:"Sound on",snd1:"Mute",lpL:"Watch the full Reel",c1t:"Views per day",c1p:"peak in a single day",c2t:"Monthly audience",c2p:"at its highest",c3t:"Views per day",c3p:"of reach in 60 days",fonte:"Data from YouTube Studio",fonteig:"Data from Instagram Insights, relative curve",mBiz:"Business",aAll:"All",aBiz:"Business",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'new followers',kpf:'profile visits',kt:'top post views',kp:'monthly viewers at peak',ret:'were still watching after 30 seconds in "Fui na maior feira de food service do mundo" ▶',kv:"views",kh:"hours watched",ks:"new subscribers",brands:"Videos for Baly and iFood",mShorts:"Shorts",mLongs:"Long",mArt:"Art",mContact:"Contact",role:"Video editor and designer for creators",see:"See portfolio",shorts:"Business · Reels and Shorts",longs:"Business · Long form videos",thumbs:"Thumbnails and artwork",design:"Design and visual identity",clients:"Clients",matheus:"YouTube: hours of video watched by the audience",storyT:"My story",story:"I'm Jonatha, a video editor and designer from Fortaleza, Brazil. I worked on the SAW Escola team with videos, thumbnails and social media pieces. Today I edit for streamers, a GTA RP server and a travel profile. Send me one of your videos and let's talk."},
-pt:{mBA:"Antes e depois",baT:"Antes e depois",baS:"Canal do Matheus Brayan no YouTube",baB:"ANTES · sem mim",baBs:"inscritos",baA:"DEPOIS · comigo",baAs:"inscritos",baV:"visualizações acumuladas",baP:"pico do público mensal",baD:"dias de trabalho",baPlay:"▶ Ver de novo",n5:"5 mil",heroT:"Antes e depois da edição",heroS2:"Bruto sem edição ao lado do Reel final (Reel empresarial, SAW Escola)",snd0:"Ativar som",snd1:"Silenciar",lpL:"Ver o Reel completo",c1t:"Visualizações por dia",c1p:"pico em um único dia",c2t:"Público mensal",c2p:"no ponto mais alto",c3t:"Visualizações por dia",c3p:"de alcance em 60 dias",fonte:"Dados do YouTube Studio",fonteig:"Dados do Instagram Insights, curva relativa",mBiz:"Empresarial",aAll:"Tudo",aBiz:"Empresarial",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'seguidores novos',kpf:'visitas ao perfil',kt:'no post mais visto',kp:'pessoas por mês no auge',ret:'ainda assistindo depois de 30 segundos em "Fui na maior feira de food service do mundo" ▶',kv:"visualizações",kh:"horas assistidas",ks:"inscritos novos",brands:"Edições para Baly e iFood",mShorts:"Shorts",mLongs:"Longos",mArt:"Artes",mContact:"Contato",role:"Editor de vídeo e designer para criadores",see:"Ver portfólio",shorts:"Empresarial · Reels e Shorts",longs:"Empresarial · Vídeos longos",thumbs:"Thumbs e artes",design:"Design e identidade visual",clients:"Clientes",matheus:"YouTube: horas de vídeo assistidas pelo público",storyT:"Minha história",story:"Sou o Jonatha, editor de vídeo e designer de Fortaleza. Trabalhei no time da SAW Escola com vídeos, thumbs e peças para redes. Hoje edito para streamers, um servidor de GTA RP e um perfil de viagens. Me manda um vídeo seu e a gente conversa."}};
+es:{ret:"siguen viendo después de 30 segundos en “Fui a la feria de food service más grande del mundo” (video en portugués) ▶",moreT:"Más pruebas",hwa:"Hablemos por WhatsApp",hsub:"Edito Reels, Shorts y TikToks que retienen. Un canal pasó de 200 a 5 mil suscriptores y 1 millón de vistas.",mReels:"Reels",mBA:"Resultados",baT:"Antes y después",baS:"Canal de YouTube de Matheus Brayan",baB:"ANTES · sin mí",baBs:"suscriptores",baA:"DESPUÉS · conmigo",baAs:"suscriptores",baV:"visualizaciones acumuladas",baP:"pico de audiencia mensual",baD:"horas de video vistas",baPlay:"▶ Ver de nuevo",n5:"5 mil",heroT:"Antes y después de la edición",heroS2:"Material en bruto junto al Reel final (Reel empresarial, SAW Escola)",snd0:"Activar sonido",snd1:"Silenciar",lpL:"Ver el Reel completo",c1t:"Visualizaciones por día",c1p:"pico en un solo día",c2t:"Audiencia mensual",c2p:"en el punto más alto",c3t:"Visualizaciones por día",c3p:"de alcance en 60 días",fonte:"Datos de YouTube Studio",fonteig:"Datos de Instagram Insights, curva relativa",mBiz:"Empresarial",aAll:"Todo",aBiz:"Empresarial",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'seguidores nuevos',kpf:'visitas al perfil',kt:'publicación más vista',kp:'personas al mes en el pico',ret:'seguían viendo después de 30 segundos en "Fui na maior feira de food service do mundo" ▶',kv:"visualizaciones",kh:"horas vistas",ks:"suscriptores nuevos",brands:"Videos para Baly y iFood",mShorts:"Shorts",mLongs:"Largos",mArt:"Artes",mContact:"Contacto",role:"Editor de video y diseñador para creadores",see:"Ver portafolio",shorts:"Reels y Shorts que hacen crecer cuentas",longs:"Empresarial · Videos largos",thumbs:"Miniaturas y artes",design:"Diseño e identidad visual",clients:"Clientes",matheus:"YouTube: horas de video vistas por la audiencia",storyT:"Mi historia",story:"Soy Jonatha, editor de video y diseñador de Fortaleza, Brasil. Trabajé en el equipo de SAW Escola, una escuela de gestión para restaurantes, con videos, miniaturas y piezas para redes. Hoy edito para streamers, un servidor de GTA RP y un perfil de viajes. Envíame un video tuyo y hablamos."},
+en:{ret:"still watching after 30 seconds in “I went to the biggest food service fair in the world” (Portuguese video) ▶",moreT:"More proof",hwa:"Let's talk on WhatsApp",hsub:"I edit Reels, Shorts and TikToks that hold attention. One channel went from 200 to 5K subscribers and 1 million views.",mReels:"Reels",mBA:"Results",baT:"Before and after",baS:"Matheus Brayan's YouTube channel",baB:"BEFORE · without me",baBs:"subscribers",baA:"AFTER · with me",baAs:"subscribers",baV:"total views",baP:"monthly audience peak",baD:"hours of video watched",baPlay:"▶ Watch again",n5:"5K",heroT:"Before and after the edit",heroS2:"Raw footage next to the final Reel (business Reel, SAW Escola)",snd0:"Sound on",snd1:"Mute",lpL:"Watch the full Reel",c1t:"Views per day",c1p:"peak in a single day",c2t:"Monthly audience",c2p:"at its highest",c3t:"Views per day",c3p:"of reach in 60 days",fonte:"Data from YouTube Studio",fonteig:"Data from Instagram Insights, relative curve",mBiz:"Business",aAll:"All",aBiz:"Business",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'new followers',kpf:'profile visits',kt:'top post views',kp:'monthly viewers at peak',ret:'were still watching after 30 seconds in "Fui na maior feira de food service do mundo" ▶',kv:"views",kh:"hours watched",ks:"new subscribers",brands:"Videos for Baly and iFood",mShorts:"Shorts",mLongs:"Long",mArt:"Art",mContact:"Contact",role:"Video editor and designer for creators",see:"See portfolio",shorts:"Reels and Shorts that grow accounts",longs:"Business · Long form videos",thumbs:"Thumbnails and artwork",design:"Design and visual identity",clients:"Clients",matheus:"YouTube: hours of video watched by the audience",storyT:"My story",story:"I'm Jonatha, a video editor and designer from Fortaleza, Brazil. I worked on the SAW Escola team, a restaurant management school, on videos, thumbnails and social pieces. Today I edit for streamers, a GTA RP server and a travel profile. Send me one of your videos and let's talk."},
+pt:{ret:"ainda assistindo depois de 30 segundos em “Fui na maior feira de food service do mundo” ▶",moreT:"Mais provas",hwa:"Falar no WhatsApp",hsub:"Edito Reels, Shorts e TikToks que seguram a atenção. Um canal foi de 200 a 5 mil inscritos e 1 milhão de views.",mReels:"Reels",mBA:"Resultados",baT:"Antes e depois",baS:"Canal do Matheus Brayan no YouTube",baB:"ANTES · sem mim",baBs:"inscritos",baA:"DEPOIS · comigo",baAs:"inscritos",baV:"visualizações acumuladas",baP:"pico do público mensal",baD:"horas de vídeo assistidas",baPlay:"▶ Ver de novo",n5:"5 mil",heroT:"Antes e depois da edição",heroS2:"Bruto sem edição ao lado do Reel final (Reel empresarial, SAW Escola)",snd0:"Ativar som",snd1:"Silenciar",lpL:"Ver o Reel completo",c1t:"Visualizações por dia",c1p:"pico em um único dia",c2t:"Público mensal",c2p:"no ponto mais alto",c3t:"Visualizações por dia",c3p:"de alcance em 60 dias",fonte:"Dados do YouTube Studio",fonteig:"Dados do Instagram Insights, curva relativa",mBiz:"Empresarial",aAll:"Tudo",aBiz:"Empresarial",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'seguidores novos',kpf:'visitas ao perfil',kt:'no post mais visto',kp:'pessoas por mês no auge',ret:'ainda assistindo depois de 30 segundos em "Fui na maior feira de food service do mundo" ▶',kv:"visualizações",kh:"horas assistidas",ks:"inscritos novos",brands:"Edições para Baly e iFood",mShorts:"Shorts",mLongs:"Longos",mArt:"Artes",mContact:"Contato",role:"Editor de vídeo e designer para criadores",see:"Ver portfólio",shorts:"Reels e Shorts que fazem contas crescerem",longs:"Empresarial · Vídeos longos",thumbs:"Thumbs e artes",design:"Design e identidade visual",clients:"Clientes",matheus:"YouTube: horas de vídeo assistidas pelo público",storyT:"Minha história",story:"Sou o Jonatha, editor de vídeo e designer de Fortaleza. Trabalhei no time da SAW Escola, escola de gestão para restaurantes, com vídeos, thumbs e peças para redes. Hoje edito para streamers, um servidor de GTA RP e um perfil de viagens. Me manda um vídeo seu e a gente conversa."}};
 const W={es:"Hola Jonatha, vi tu portafolio y quiero hablar contigo.",en:"Hi Jonatha, I saw your portfolio and I'd like to talk.",pt:"Oi Jonatha, vi seu portfólio e quero conversar."};
-function setLang(l){document.querySelectorAll('[data-t-label]').forEach(e=>e.setAttribute('aria-label',T[l][e.dataset.tLabel]));const hs=document.getElementById('heroS');if(hs){hs.dataset.k=document.getElementById('heroV').muted?'snd0':'snd1';hs.textContent=T[l][hs.dataset.k]}document.getElementById("wa").href="https://wa.me/558587082006?text="+encodeURIComponent(W[l]);document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
+function setLang(l){document.querySelectorAll('[data-t-label]').forEach(e=>e.setAttribute('aria-label',T[l][e.dataset.tLabel]));const hs=document.getElementById('heroS');if(hs){hs.dataset.k=document.getElementById('heroV').muted?'snd0':'snd1';hs.textContent=T[l][hs.dataset.k]}["wa","wa2","waf"].forEach(id=>document.getElementById(id).href="https://wa.me/558587082006?text="+encodeURIComponent(W[l]));document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 const n=navigator.language.slice(0,2);setLang(T[n]?n:'es');
 
@@ -332,7 +336,7 @@ const num=document.querySelector('.num');let counted=false;
 function count(){return;if(counted||calm)return;counted=true;const t0=performance.now();(function f(t){const p=Math.max(0,Math.min(1,(t-t0)/1600));num.textContent='200 → '+(p<1?Math.round(200+4800*p).toLocaleString('pt-BR'):'5K');if(p<1)requestAnimationFrame(f)})(t0)}
 const links=[...document.querySelectorAll('#menu a')];
 document.body.classList.add('js');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='clients')count()}}),{threshold:.08});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='clients')count()}}),{threshold:.01,rootMargin:'0px 0px -5% 0px'});
 const secs=[...document.querySelectorAll('section')];secs.forEach(x=>io.observe(x));
 addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('bar').style.width=scrollY/(h.scrollHeight-innerHeight)*100+'%';
   let c='';secs.forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.4&&x.id)c=x.id});links.forEach(a=>a.classList.toggle('cur',a.hash==='#'+c))},{passive:true});
@@ -359,18 +363,18 @@ if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
 const ease=t=>t>=1?1:1-Math.pow(2,-10*t);
 const SUF={en:{' mil h':'K h',' mil+':'K+',' picos':' peaks'},es:{},pt:{}};
 function F(el,x){const l=document.documentElement.lang,s=el.dataset.suf||'';return x+((SUF[l]||{})[s]||s)}
-function run(el,dur){const n=+el.dataset.n,suf=el.dataset.suf||'',host=el.closest('.kpis div,.ret,.chart,.client'),bar=host&&host.querySelector('.bar'),ring=el.closest('.ring');
+function run(el,dur){const n=+el.dataset.n,suf=el.dataset.suf||'',host=el.closest('.kpis div,.ba-kpis div,.ret,.chart,.client'),bar=host&&host.querySelector('.bar'),ring=el.closest('.ring');
   if(calm){el.textContent=F(el,n);if(bar)bar.style.width='100%';if(ring)ring.style.setProperty('--p',n);return}
   el.classList.remove('done');const t0=performance.now();
   (function f(t){const p=Math.min(1,(t-t0)/dur),v=ease(p);el.textContent=F(el,Math.round(n*v));if(bar)bar.style.width=v*100+'%';if(ring)ring.style.setProperty('--p',n*v);
     if(p<1)requestAnimationFrame(f);else{void el.offsetWidth;el.classList.add('done')}})(t0)}
 const els=[...document.querySelectorAll('[data-n]')];
-function lock(){els.forEach(el=>{const n=+el.dataset.n,h=el.closest('.kpis div,.ret,.chart,.client'),bar=h&&h.querySelector('.bar'),r=el.closest('.ring');el.textContent=F(el,n);if(bar)bar.style.width='100%';if(r)r.style.setProperty('--p',n)})}
+function lock(){els.forEach(el=>{const n=+el.dataset.n,h=el.closest('.kpis div,.ba-kpis div,.ret,.chart,.client'),bar=h&&h.querySelector('.bar'),r=el.closest('.ring');el.textContent=F(el,n);if(bar)bar.style.width='100%';if(r)r.style.setProperty('--p',n)})}
 lock();new MutationObserver(lock).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 const seen=new Set();
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target.querySelector('[data-n]');if(!el||seen.has(el))return;seen.add(el);
   const i=[...e.target.parentElement.children].indexOf(e.target);setTimeout(()=>run(el,2200),i*160)}),{threshold:.5});
-els.forEach(el=>{const h=el.closest('.kpis div,.ret,.chart,.client');h.addEventListener('click',ev=>{if(h.tagName!=='A'){run(el,1800)}else if(ev.target.closest('.ring')){ev.preventDefault();run(el,1800)}});h.addEventListener('keydown',ev=>{if(ev.key==='Enter')run(el,1800)})});
+els.forEach(el=>{const h=el.closest('.kpis div,.ba-kpis div,.ret,.chart,.client');h.addEventListener('click',ev=>{if(h.tagName!=='A'){run(el,1800)}else if(ev.target.closest('.ring')){ev.preventDefault();run(el,1800)}});h.addEventListener('keydown',ev=>{if(ev.key==='Enter')run(el,1800)})});
 if(matchMedia('(hover:hover)').matches&&!calm)document.querySelectorAll('.kpis div,.ret').forEach(h=>{
   h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;h.style.setProperty('--mx',x*100+'%');h.style.setProperty('--my',y*100+'%');h.style.transform=`perspective(700px) rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg) translateY(-3px)`});
   h.addEventListener('pointerleave',()=>{h.style.transform=''})});
@@ -424,7 +428,7 @@ document.querySelectorAll('.chart').forEach(f=>{
 // antes e depois: cursor no tempo, números reais acumulados
 (function(){
 const CUM=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9, 6.3, 20.1, 64.2, 117.2, 213.9, 402.4, 486.2, 563.3, 624.1, 656.5, 681.0, 704.9, 719.2, 739.2, 763.7, 789.3, 809.2, 834.8, 862.7, 871.4, 877.4, 885.6, 895.5, 901.4, 906.3, 908.9, 911.5, 912.4, 914.5, 925.5, 935.9, 943.5, 944.5, 945.4, 946.9, 948.9, 950.4, 951.9, 954.0, 954.3, 954.7, 955.1, 955.4, 955.8, 956.7, 961.6, 970.3, 979.7, 990.7, 1011.1, 1017.7, 1021.4, 1025.1, 1029.4],PK=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 30, 51, 94, 180, 230, 257, 295, 308, 321, 332, 338, 348, 356, 367, 380, 394, 410, 412, 418, 418, 423, 423, 426, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429],N=CUM.length,START=14;
-const W=640,H=300,L=66,R=16,T=26,B=36,pw=W-L-R,ph=H-T-B,YM=1150;
+const W=640,H=300,L=104,R=16,T=26,B=36,pw=W-L-R,ph=H-T-B,YM=1150;
 const X=i=>L+i*pw/(N-1),Y=x=>T+ph-x/YM*ph;
 const fmt=d=>{const t=new Date(2026,8,22+d);return String(t.getDate()).padStart(2,'0')+'/'+String(t.getMonth()+1).padStart(2,'0')};
 const LG=()=>document.documentElement.lang;
@@ -440,10 +444,10 @@ ${[0,500,1000].map(t=>`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="$
 <path class="ghost" d="${line}"/><g clip-path="url(#baClip)"><path d="${line}L${X(N-1)} ${T+ph}L${X(0)} ${T+ph}Z" fill="url(#baG)"/><path class="live" d="${line}"/></g>
 <g id="baH"><line id="baHl" y1="${T}" y2="${T+ph}" stroke="#fff" opacity=".5"/><circle id="baHc" r="7" fill="#fff" stroke="#3fae6e" stroke-width="3"/></g></svg>`;
 const svg=box.querySelector('svg'),clip=document.getElementById('baC'),hl=document.getElementById('baHl'),hc=document.getElementById('baHc'),rng=document.getElementById('baR');
-const bV=document.getElementById('baV'),bP=document.getElementById('baP'),bD=document.getElementById('baD'),cB=document.getElementById('baB'),cA=document.getElementById('baA');
+const bV=document.getElementById('baV'),bP=document.getElementById('baP'),cB=document.getElementById('baB'),cA=document.getElementById('baA');
 let upd=function(p){const i=Math.max(0,Math.min(N-1,p)),k=Math.floor(i),fr=i-k,c=CUM[k]+((CUM[Math.min(N-1,k+1)]||CUM[k])-CUM[k])*fr,pk=PK[Math.round(i)];
   clip.setAttribute('width',X(i)-L);hl.setAttribute('x1',X(i));hl.setAttribute('x2',X(i));hc.setAttribute('cx',X(i));hc.setAttribute('cy',Y(c));rng.value=i;
-  bV.textContent=fv(c);bP.textContent=fv(pk);bD.textContent=Math.max(0,Math.round(i-START));
+  bV.textContent=fv(c);bP.textContent=fv(pk);
   const after=i>=START+6;cA.classList.toggle('on',after);cB.classList.toggle('on',!after)}
 let raf=0;function play(){cancelAnimationFrame(raf);const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(calm){upd(N-1);return}
   const t0=performance.now(),D=6500;(function f(t){const p=Math.min(1,(t-t0)/D),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;upd(e*(N-1));if(p<1)raf=requestAnimationFrame(f)})(t0)}
@@ -454,6 +458,8 @@ let cur=N-1;const _u=upd;upd=function(p){cur=p;_u(p)};document.getElementById('b
 function relang(){upd(cur);document.querySelectorAll('.ba-chart .yl').forEach(t=>{const v=+t.dataset.v;t.textContent=v==0?'0':fv(v)});const tb=document.querySelector('.ba-chart .tagb'),ta=document.querySelector('.ba-chart .taga');if(tb)tb.textContent=document.querySelector('#baB small').textContent;if(ta)ta.textContent=document.querySelector('#baA small').textContent}
 new MutationObserver(relang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
+
+(function(){const w=document.getElementById('waf'),c=document.getElementById('contact');function f(){const r=c.getBoundingClientRect();w.classList.toggle('on',scrollY>700&&r.top>innerHeight*.6)}addEventListener('scroll',f,{passive:true});f()})();
 </script>
 </body>
 </html>
