@@ -125,7 +125,7 @@ body.tinted section{background:rgba(12,12,16,.5);backdrop-filter:blur(8px)}
 .areas button:hover{border-color:var(--acc);transform:translateY(-2px)}
 .areas button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 30px -8px var(--acc)}
 section[hidden]{display:none}
-@media(max-width:760px){#shorts .shorts .v:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 8px);justify-self:center}}
+
 .basub{text-align:center;color:var(--mut);margin:-8px 0 18px}
 .ba-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .ba-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;opacity:.45;transform:scale(.97);transition:all .5s ease}
@@ -300,6 +300,29 @@ nav{flex-wrap:wrap}nav button{display:inline-flex;align-items:center;gap:7px;min
 .works figure:hover .ar,.works figure:focus-visible .ar{border-color:var(--c);box-shadow:0 14px 40px -14px var(--c)}
 .works figcaption{position:static;background:none;padding:0;margin-top:10px;border-radius:0;text-align:center;font-size:15px;font-weight:600}
 @media(max-width:760px){.works{--v:10px;gap:18px var(--v)}.works figure{width:calc((100% - var(--mg)*var(--v))*var(--r)/var(--ms) - .1px)}.works .ar{border-radius:12px}.works figcaption{font-size:14px;margin-top:8px}}
+/* v42: ajustes do profissional */
+nav{display:flex!important;justify-content:flex-end;gap:6px}nav button{flex:none;padding:6px 13px!important;font-size:13px!important;font-weight:600!important;min-height:40px!important;gap:7px!important}nav button svg{width:18px!important;height:18px!important}
+.hnum{display:flex;justify-content:center;gap:44px;margin:14px 0 22px;text-align:center}.hnum b{display:block;font-size:28px;line-height:1.15;color:#3fae6e;white-space:nowrap}.hnum span{display:block;font-size:14px;line-height:1.35;color:#b5b5bf}
+#menu{position:fixed!important;left:50%;top:10px;margin:0!important;transform:translate(-50%,-70px);visibility:hidden;transition:transform .3s,visibility .3s}.desceu #menu{transform:translate(-50%,0);visibility:visible}
+section:not(#contact)>h2,.ch h2{text-align:left;font-size:24px}.basub{text-align:left!important}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}.ch h2{margin:0}
+.cs{display:none;gap:8px}.cs button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;font:500 22px/1 Poppins,sans-serif;cursor:pointer;transition:border-color .2s,opacity .2s}.cs button:hover{border-color:#3fae6e}.cs button:disabled{opacity:.3;cursor:default}@media(hover:hover) and (min-width:761px){.tem .cs{display:flex}}
+.car{--w:232px;display:flex;align-items:flex-start;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:28px;scrollbar-width:none;margin-inline:-28px;padding:4px 28px 6px}.car::-webkit-scrollbar{display:none}
+.car>*{flex:0 0 var(--w);width:var(--w);min-width:0;scroll-snap-align:start}.car.longs{--w:calc((100% - 32px)/2.7)}
+.car .ci>b{display:block;margin-top:10px;font-size:16px;text-align:center}.car .shorts{display:block!important}.car .v{width:100%}.car.longs>.v{width:var(--w)}
+.car .som,.car.longs>.som{scroll-snap-align:center}.car .ci:has(.som),.car .gc:has(.som){flex-basis:320px;width:320px;scroll-snap-align:center}.car.longs>.v.som{flex-basis:min(100%,720px);width:min(100%,720px)}
+#edit .hero{margin:0 auto}
+.igd{display:grid;gap:14px}.igh{font-size:18px;margin:0}.igp{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0f1417}.igp img{display:block;width:100%;height:auto}#clients .kpis{margin:0}
+@media(min-width:1024px){
+#edit{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0 40px;padding:36px 60px}section#edit:not(#contact)>h2{font-size:40px;line-height:1.15;max-width:420px;margin:0;align-self:end;padding-bottom:12px}#edit .hero{display:contents}#edit .hv{grid-column:2;grid-row:1/3;width:100%;max-width:380px;justify-self:center}#edit figcaption{grid-column:1;align-self:start;text-align:left}#edit figcaption span{font-size:17px;max-width:400px}
+#games .gd{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:start}#games .gd .car{--w:calc((100% - 32px)/3);margin:0;padding:4px 0 6px;scroll-padding-inline:0}#games .fba{margin:0}#games .fba-stats{grid-template-columns:1fr 1fr}
+.igd{grid-template-columns:1fr 1.1fr;align-items:center;gap:14px 28px;grid-template-rows:auto 1fr}.igp{grid-column:2;grid-row:1/3}#clients .kpis{align-self:start}}
+@media(max-width:760px){nav{justify-content:center}.hnum{gap:0;width:100%;margin:12px 0 18px}.hnum div{flex:1;padding:0 6px}.hnum div+div{border-left:1px solid var(--line)}.hnum b{font-size:20px}.hnum span{font-size:12.5px}
+section:not(#contact)>h2,.ch h2{font-size:21px}.ch{margin-bottom:12px}
+.car{--w:calc((100% - 20px)/2.55);gap:10px;margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}.car.longs{--w:74%}
+.car .v,.car .lp,.car .pic{border-radius:14px}.car .ci>b,.car .gc b{font-size:14px;margin-top:8px}.car:not(.longs) .sm{right:50%;transform:translateX(50%);bottom:8px;font-size:11px;padding:6px 9px!important;white-space:nowrap}
+.car .ci:has(.som),.car .gc:has(.som){flex-basis:min(80%,300px);width:min(80%,300px)!important}.car.longs>.v.som{flex-basis:100%;width:100%}
+.car .lp.som{width:100%!important}.gd .fba{margin:30px 0 0}.hsub{text-wrap:balance}#clients .kpis.k3 b{font-size:clamp(15px,4.6vw,20px)}}
 </style>
 </head>
 <body>
@@ -310,7 +333,7 @@ nav{flex-wrap:wrap}nav button{display:inline-flex;align-items:center;gap:7px;min
 <dialog id="box"><button id="bx" aria-label="Close">✕</button><button id="bp" aria-label="Previous">‹</button><img alt=""><button id="bn" aria-label="Next">›</button></dialog>
 <main>
 <nav aria-label="Language">
-<button data-l="pt" aria-label="Português do Brasil" title="Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#009b3a"/><path d="M12 4l10 8-10 8L2 12z" fill="#fedf00"/><circle cx="12" cy="12" r="4.200" fill="#002776"/></svg>Brasil</button><button data-l="pt-PT" aria-label="Português de Portugal" title="Português de Portugal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#da291c"/><rect width="10" height="24" fill="#046a38"/><circle cx="10" cy="12" r="4.500" fill="#ffe900"/><circle cx="10" cy="12" r="2.300" fill="#da291c"/></svg>Portugal</button><button data-l="en" aria-label="English" title="English"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#b22234"/><path stroke="#fff" stroke-width="1.85" d="M0 2.800h24M0 6.500h24M0 10.200h24M0 13.900h24M0 17.600h24M0 21.300h24"/><rect width="13" height="12" fill="#3c3b6e"/></svg>English</button><button data-l="es" aria-label="Español" title="Español"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#c60b1e"/><rect y="6" width="24" height="12" fill="#ffc400"/></svg>Español</button>
+<button data-l="pt" aria-label="Português do Brasil" title="Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#009b3a"/><path d="M12 4l10 8-10 8L2 12z" fill="#fedf00"/><circle cx="12" cy="12" r="4.200" fill="#002776"/></svg>BR</button><button data-l="en" aria-label="English" title="English"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#b22234"/><path stroke="#fff" stroke-width="1.85" d="M0 2.800h24M0 6.500h24M0 10.200h24M0 13.900h24M0 17.600h24M0 21.300h24"/><rect width="13" height="12" fill="#3c3b6e"/></svg>EN</button><button data-l="es" aria-label="Español" title="Español"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#c60b1e"/><rect y="6" width="24" height="12" fill="#ffc400"/></svg>ES</button>
 </nav>
 <header>
 <div class="id">
@@ -319,41 +342,42 @@ nav{flex-wrap:wrap}nav button{display:inline-flex;align-items:center;gap:7px;min
 </div>
 <div class="wire"></div>
 <p class="hsub" data-t="hsub"></p>
-<div class="hchips"><span data-t="hc1"></span><span data-t="hc2"></span><span data-t="hc3"></span></div>
-<div class="hcta"><a class="btn" id="wa2" href="https://wa.me/558587082006" target="_blank" rel="noopener" data-t="hwa"></a><a class="btn alt" href="#brands" data-t="see"></a></div>
+<div class="hnum"><div><b data-t="hn1"></b><span data-t="hl1"></span></div><div><b data-t="hn2"></b><span data-t="hl2"></span></div><div><b data-t="hn3"></b><span data-t="hl3"></span></div></div>
+<div class="hcta"><a class="btn" id="wa2" href="https://wa.me/558587082006" target="_blank" rel="noopener" data-t="hwa"></a></div>
 </header>
 <div id="menu"><a href="#shorts" data-t="mReels"></a><a href="#games" data-t="mGames"></a><a href="#longs" data-t="mLongs"></a><a href="#ba" data-t="mBA"></a><a href="#contact" data-t="mContact"></a></div>
 
 
 
 
-<div class="areas" role="group"><button data-a="all" aria-pressed="true" data-t="aAll"></button><button data-a="biz" aria-pressed="false" data-t="aBiz"></button><button data-a="game" aria-pressed="false" data-t="aGame"></button></div>
 
-<section id="brands" data-area="biz"><h2 data-t="brands"></h2><div class="grid brands">
-<div><div class="grid shorts" data-ids="dbuIsVG-42s"></div><h3>Baly Energy Drink</h3></div>
-<div><div class="grid shorts" data-ids="lDhLR6oWsjk"></div><h3>iFood</h3></div>
+<section id="shorts"><div class="ch"><h2 data-t="brands"></h2><span class="cs" aria-hidden="true"><button type="button" tabindex="-1">‹</button><button type="button" tabindex="-1">›</button></span></div>
+<div class="car loops">
+<div class="ci"><div class="shorts" data-ids="dbuIsVG-42s"></div><b>Baly</b></div>
+<div class="ci"><div class="shorts" data-ids="lDhLR6oWsjk"></div><b>iFood</b></div>
+<div class="ci"><a class="lp" data-yt="G01T1mB_gj4" href="https://www.youtube.com/shorts/G01T1mB_gj4" target="_blank" rel="noopener" data-t-label="lpL"><video muted loop playsinline preload="metadata" poster="media/loop_G01T1mB_gj4.jpg" src="media/loop_G01T1mB_gj4.mp4" aria-hidden="true"></video></a><b>SAW Escola</b></div>
+<div class="ci"><a class="lp" data-yt="gco8EJUMpqM" href="https://www.youtube.com/shorts/gco8EJUMpqM" target="_blank" rel="noopener" data-t-label="lpL"><video muted loop playsinline preload="metadata" poster="media/loop_gco8EJUMpqM.jpg" src="media/loop_gco8EJUMpqM.mp4" aria-hidden="true"></video></a><b>SAW Escola</b></div>
+<div class="ci"><a class="lp" data-yt="c9v73PibDOU" href="https://www.youtube.com/shorts/c9v73PibDOU" target="_blank" rel="noopener" data-t-label="lpL"><video muted loop playsinline preload="metadata" poster="media/loop_c9v73PibDOU.jpg" src="media/loop_c9v73PibDOU.mp4" aria-hidden="true"></video></a><b>SAW Escola</b></div>
 </div></section>
 
-<section id="shorts" data-area="biz"><h2 data-t="shorts"></h2>
-<figure class="hero"><div class="hv"><video id="heroV" src="media/antes_depois_vidro.mp4" poster="media/antes_depois_vidro.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Antes e depois de edição de Reel"></video><button type="button" id="heroS" class="snd" aria-pressed="false"></button></div><figcaption><b data-t="heroT"></b><span data-t="heroS2"></span></figcaption></figure>
-<div class="grid shorts loops"><a class="lp" data-yt="G01T1mB_gj4" href="https://www.youtube.com/shorts/G01T1mB_gj4" target="_blank" rel="noopener" data-t-label="lpL"><video muted loop playsinline preload="metadata" poster="media/loop_G01T1mB_gj4.jpg" src="media/loop_G01T1mB_gj4.mp4" aria-hidden="true"></video></a><a class="lp" data-yt="gco8EJUMpqM" href="https://www.youtube.com/shorts/gco8EJUMpqM" target="_blank" rel="noopener" data-t-label="lpL"><video muted loop playsinline preload="metadata" poster="media/loop_gco8EJUMpqM.jpg" src="media/loop_gco8EJUMpqM.mp4" aria-hidden="true"></video></a><a class="lp" data-yt="c9v73PibDOU" href="https://www.youtube.com/shorts/c9v73PibDOU" target="_blank" rel="noopener" data-t-label="lpL"><video muted loop playsinline preload="metadata" poster="media/loop_c9v73PibDOU.jpg" src="media/loop_c9v73PibDOU.mp4" aria-hidden="true"></video></a></div></section>
+<section id="edit"><h2 data-t="heroT"></h2>
+<figure class="hero"><div class="hv"><video id="heroV" src="media/antes_depois_vidro.mp4" poster="media/antes_depois_vidro.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Antes e depois de edição de Reel"></video><button type="button" id="heroS" class="snd" aria-pressed="false"></button></div><figcaption><span data-t="heroS2"></span></figcaption></figure></section>
 
-<section id="games" data-area="game"><h2 data-t="games"></h2>
+<section id="games"><div class="ch"><h2 data-t="games"></h2><span class="cs" aria-hidden="true"><button type="button" tabindex="-1">‹</button><button type="button" tabindex="-1">›</button></span></div>
+<div class="gd"><div class="car">
+<a class="gc" data-yt="VMHfRz38f9g" href="https://www.youtube.com/shorts/VMHfRz38f9g" target="_blank" rel="noopener"><span class="pic"><img src="img/file_bom_v2.jpg" alt="Filé, CS2" loading="lazy"></span><b>Filé</b><small>CS2</small></a>
+<a class="gc" data-yt="4KpucO_74xQ" href="https://www.youtube.com/shorts/4KpucO_74xQ" target="_blank" rel="noopener"><span class="pic"><img src="https://i.ytimg.com/vi/4KpucO_74xQ/oar2.jpg" alt="Dudu, CS2" loading="lazy"></span><b>Dudu</b><small>CS2</small></a>
+<a class="gc" data-yt="pALCWaZj5Ro" href="https://www.youtube.com/shorts/pALCWaZj5Ro" target="_blank" rel="noopener"><span class="pic"><img src="img/dudu_reel_v2.jpg" alt="Dudu, GTA RP" loading="lazy"></span><b>Dudu</b><small>GTA RP</small></a>
+</div>
 <div class="fba"><h3 data-t="fbT"></h3><p class="fbrole" data-t="fbRole"></p>
 <div class="fba-row">
 <a class="fcard" data-yt="FrwpGJrOLe8" href="https://www.youtube.com/shorts/FrwpGJrOLe8" target="_blank" rel="noopener"><span class="pic"><img src="img/file_antes_v2.jpg" alt="Filé, Reel antes" loading="lazy"></span><div class="fi"><small data-t="fbB"></small><div class="fba-stats"><div><b>48</b><span data-t="fbLikes"></span></div><div><b>6</b><span data-t="fbCom"></span></div></div></div></a>
 <a class="fcard on" data-yt="NlGof-WOoZ4" href="https://www.youtube.com/shorts/NlGof-WOoZ4" target="_blank" rel="noopener"><span class="pic"><img src="img/file_depois_v2.jpg" alt="Filé, Reel depois" loading="lazy"></span><div class="fi"><small data-t="fbA"></small><div class="fba-stats"><div><b data-n="300" data-suf=" mil">300 mil</b><span data-t="fbViews"></span></div><div><b>7.667</b><span data-t="fbLikes"></span></div><div><b>892</b><span data-t="fbCom"></span></div></div></div></a>
 </div>
-<p class="src" data-t="fbSrc"></p></div>
-<h3 class="g3t" data-t="g3T"></h3>
-<div class="g3">
-<a class="gc" data-yt="VMHfRz38f9g" href="https://www.youtube.com/shorts/VMHfRz38f9g" target="_blank" rel="noopener"><span class="pic"><img src="img/file_bom_v2.jpg" alt="Filé, CS2" loading="lazy"></span><b>Filé</b><small>CS2</small></a>
-<a class="gc" data-yt="4KpucO_74xQ" href="https://www.youtube.com/shorts/4KpucO_74xQ" target="_blank" rel="noopener"><span class="pic"><img src="https://i.ytimg.com/vi/4KpucO_74xQ/oar2.jpg" alt="Dudu, CS2" loading="lazy"></span><b>Dudu</b><small>CS2</small></a>
-<a class="gc" data-yt="pALCWaZj5Ro" href="https://www.youtube.com/shorts/pALCWaZj5Ro" target="_blank" rel="noopener"><span class="pic"><img src="img/dudu_reel_v2.jpg" alt="Dudu, GTA RP" loading="lazy"></span><b>Dudu</b><small>GTA RP</small></a>
-</div>
+<p class="src" data-t="fbSrc"></p></div></div>
 </section>
 
-<section id="longs" data-area="biz"><h2 data-t="longs"></h2><div class="grid longs" data-ids="bctReypQE_4,107g4lQ2aXA,gwjDQpfOifk,eGYb_Jd0siA,50i56p9cJp8,VmsIFzl2D7A"></div></section>
+<section id="longs"><div class="ch"><h2 data-t="longs"></h2><span class="cs" aria-hidden="true"><button type="button" tabindex="-1">‹</button><button type="button" tabindex="-1">›</button></span></div><div class="car longs" data-ids="bctReypQE_4,107g4lQ2aXA,gwjDQpfOifk,eGYb_Jd0siA,50i56p9cJp8,VmsIFzl2D7A"></div></section>
 
 <section id="ba"><h2 data-t="baT"></h2><p class="basub" data-t="baS"></p>
 <div class="ba">
@@ -364,14 +388,14 @@ nav{flex-wrap:wrap}nav button{display:inline-flex;align-items:center;gap:7px;min
 </div></section>
 
 <section id="clients"><h2 data-t="moreT"></h2>
-<h3 style="text-align:center;margin:28px 0 0">Instagram · SAW Escola</h3>
+<div class="igd"><h3 class="igh">Instagram · SAW Escola</h3>
 <div class="kpis k3">
 <div tabindex="0"><b data-n="260" data-suf=" mil+">260 mil+</b><span data-t="kv"></span><i class="bar"></i></div>
 <div tabindex="0"><b data-n="450" data-suf="+">450+</b><span data-t="ki"></span><i class="bar"></i></div>
 <div tabindex="0"><b data-n="6" data-suf=" mil+">6 mil+</b><span data-t="kpf"></span><i class="bar"></i></div>
 </div>
-<div class="charts one"><figure class="chart" data-k="ig"><figcaption><span data-t="c3t"></span></figcaption><div class="plot"></div></figure></div>
-<p class="src" data-t="fonteig"></p>
+<figure class="igp"><img src="img/insta_insights.jpg" width="768" height="500" loading="lazy" data-t-alt="igA" alt=""></figure>
+</div><p class="src" data-t="fonteig"></p>
 </section>
 
 <section id="thumbs"><h2 data-t="thumbs"></h2>
@@ -408,8 +432,9 @@ es:{luT:"Pasa la lupa por el arte: debajo está la base 3D",g3T:"Más Reels de g
 en:{luT:"Move the loupe over the art: the 3D base is underneath",g3T:"More gaming Reels",mLongs:"Long videos",ctT:"Send me your video",ctS:"Video, thumbnail or design: tell me what you need and we'll work it out.",ctM:"More work on",vcT:"Process demo: 3D base, texture, light and final art",retSrc:"Source: YouTube Studio",duT:"Dudu, CS2 streamer",fbRole:"Reel from 01/21 (without strategy) vs. Reel from 04/01 (with strategy)",duMore:"Dudu Reel, GTA RP (comedy)",fbT:"Filé, CS2 streamer: before and after",fbB:"BEFORE · without strategy",fbA:"AFTER · with strategy",fbLikes:"likes",fbCom:"comments",fbViews:"views",fbMore:"Another Reel by Filé",fbSrc:"Data from @filezera_'s Instagram",heroT:"Before and after the edit",heroS2:"Raw footage next to the final Reel (business Reel, SAW Escola)",hc3:"260K+ views in 60 days · Instagram",hc2:"1 million views in 2 months · YouTube",hc1:"300K views on one Reel · Instagram",ret:"still watching after 30 seconds in «Fui na maior feira de food service do mundo» (Portuguese video) ▶",moreT:"More proof",hwa:"Let's talk on WhatsApp",hsub:"I edit Reels and Shorts that hold attention.",mReels:"Reels",mBA:"Results",baT:"Before and after",baS:"YouTube channel",baB:"BEFORE · without strategy",baBs:"subscribers",baA:"AFTER · with strategy",baAs:"subscribers",baV:"total views",baP:"monthly audience peak",baD:"hours of video watched",baPlay:"▶ Watch again",n5:"5K",snd0:"Sound on",snd1:"Mute",lpL:"Watch the full Reel",c1t:"Views per day",c1p:"peak in a single day",c2t:"Monthly audience",c2p:"at its highest",c3t:"Views per day",c3p:"of reach in 60 days",fonte:"Data from YouTube Studio",fonteig:"Data from Instagram Insights, relative curve",mBiz:"Business",aAll:"All",aBiz:"Business",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'new followers',kpf:'profile visits',kt:'top post views',kp:'monthly viewers at peak',ret:'were still watching after 30 seconds in "Fui na maior feira de food service do mundo"',kv:"views in 60 days",kh:"hours watched",ks:"new subscribers",brands:"Videos for Baly and iFood",mShorts:"Shorts",mLongs:"Long",mArt:"Art",mContact:"Contact",role:"Video editor and designer for brands, agencies and creators",see:"See portfolio",shorts:"Reels and Shorts that grow accounts",longs:"Business · Long form videos",thumbs:"Thumbnails and artwork",design:"Design and visual identity",clients:"Clients",matheus:"YouTube: hours of video watched by the audience",storyT:"My story",story:"I'm Jonatha, a video editor and designer from Fortaleza, Brazil. I worked on the SAW Escola team, a restaurant management school, on videos, thumbnails and social pieces. Today I edit for streamers, a GTA RP server and a travel profile."},
 pt:{luT:"Passe a lupa na arte: por baixo está a base 3D",g3T:"Mais Reels de games",mLongs:"Vídeos longos",ctT:"Me manda seu vídeo",ctS:"Vídeo, thumb ou arte: me diz o que você precisa e a gente resolve.",ctM:"Mais trabalhos no",vcT:"Demonstração do processo: base 3D, textura, luz e arte final",retSrc:"Fonte: YouTube Studio",duT:"Dudu, streamer de CS2",fbRole:"Reel de 21/01 (sem estratégia) vs. Reel de 01/04 (com estratégia)",duMore:"Reel do Dudu, GTA RP (humor)",fbT:"Filé, streamer de CS2: antes e depois",fbB:"ANTES · sem estratégia",fbA:"DEPOIS · com estratégia",fbLikes:"curtidas",fbCom:"comentários",fbViews:"views",fbMore:"Mais um Reel do Filé",fbSrc:"Dados do Instagram do @filezera_",heroT:"Antes e depois da edição",heroS2:"Bruto sem edição ao lado do Reel final (Reel empresarial, SAW Escola)",hc3:"260 mil+ views em 60 dias · Instagram",hc2:"1 milhão de views em 2 meses · YouTube",hc1:"300 mil views em um Reel · Instagram",ret:"ainda assistindo depois de 30 segundos em “Fui na maior feira de food service do mundo”",moreT:"Mais provas",hwa:"Falar no WhatsApp",hsub:"Edito Reels e Shorts que seguram a atenção.",mReels:"Reels",mBA:"Resultados",baT:"Antes e depois",baS:"Canal no YouTube",baB:"ANTES · sem estratégia",baBs:"inscritos",baA:"DEPOIS · com estratégia",baAs:"inscritos",baV:"visualizações acumuladas",baP:"pico do público mensal",baD:"horas de vídeo assistidas",baPlay:"▶ Ver de novo",n5:"5 mil",snd0:"Ativar som",snd1:"Silenciar",lpL:"Ver o Reel completo",c1t:"Visualizações por dia",c1p:"pico em um único dia",c2t:"Público mensal",c2p:"no ponto mais alto",c3t:"Visualizações por dia",c3p:"de alcance em 60 dias",fonte:"Dados do YouTube Studio",fonteig:"Dados do Instagram Insights, curva relativa",mBiz:"Empresarial",aAll:"Tudo",aBiz:"Empresarial",aGame:"Games",games:"Games · Streamers",mGames:"Games",ki:'seguidores novos',kpf:'visitas ao perfil',kt:'no post mais visto',kp:'pessoas por mês no auge',ret:'ainda assistindo depois de 30 segundos em "Fui na maior feira de food service do mundo"',kv:"views em 60 dias",kh:"horas assistidas",ks:"inscritos novos",brands:"Edições para Baly e iFood",mShorts:"Shorts",mLongs:"Longos",mArt:"Artes",mContact:"Contato",role:"Editor de vídeo e designer para marcas, agências e criadores",see:"Ver portfólio",shorts:"Reels e Shorts que fazem contas crescerem",longs:"Empresarial · Vídeos longos",thumbs:"Thumbs e artes",design:"Design e identidade visual",clients:"Clientes",matheus:"YouTube: horas de vídeo assistidas pelo público",storyT:"Minha história",story:"Sou o Jonatha, editor de vídeo e designer de Fortaleza. Trabalhei no time da SAW Escola, escola de gestão para restaurantes, com vídeos, thumbs e peças para redes. Hoje edito para streamers, um servidor de GTA RP e um perfil de viagens."}};
 T["pt-PT"]={...T.pt,ctT:"Envie-me o seu vídeo",ctS:"Vídeo, miniatura ou arte: diga o que precisa, e tratamos disso.",hwa:"Falar no WhatsApp",hsub:"Edito Reels e Shorts que prendem a atenção.",hc1:"300 mil visualizações num Reel · Instagram",hc2:"1 milhão de visualizações em 2 meses · YouTube",hc3:"260 mil+ visualizações em 60 dias · Instagram",fbLikes:"gostos",fbViews:"visualizações",baBs:"subscritores",baAs:"subscritores",ks:"subscritores novos",kv:"visualizações em 60 dias",ret:"ainda a ver depois de 30 segundos em “Fui na maior feira de food service do mundo”",baP:"pico da audiência mensal",c1p:"pico num único dia",c2t:"Audiência mensal",heroS2:"Material em bruto ao lado do Reel final (Reel empresarial, SAW Escola)",mContact:"Contacto",thumbs:"Miniaturas e artes",shorts:"Reels e Shorts que fazem crescer contas",matheus:"YouTube: horas de vídeo vistas pelo público",baD:"horas de vídeo vistas",kh:"horas vistas",story:"Sou o Jonatha, editor de vídeo e designer de Fortaleza, no Brasil. Trabalhei na equipa da SAW Escola, uma escola de gestão para restaurantes, em vídeos, miniaturas e peças para redes sociais. Hoje edito para streamers, um servidor de GTA RP e um perfil de viagens."};
+const NX={"pt": {"brands": "Marcas e restaurantes", "games": "Games e streamers", "longs": "Vídeos longos", "hn1": "300 mil", "hl1": "views em um Reel", "hn2": "1 milhão", "hl2": "de views em 2 meses", "hn3": "260 mil+", "hl3": "views em 60 dias", "fonteig": "Print do Instagram Insights, 90 dias. Os números de cima são dos primeiros 60.", "igA": "Print do Instagram Insights da SAW Escola: 281.776 visualizações e +572 seguidores líquidos em 90 dias"}, "en": {"brands": "Brands and restaurants", "games": "Gaming and streamers", "longs": "Long videos", "hn1": "300K", "hl1": "views on one Reel", "hn2": "1 million", "hl2": "views in 2 months", "hn3": "260K+", "hl3": "views in 60 days", "fonteig": "Instagram Insights screenshot, 90 days. The numbers above cover the first 60.", "igA": "Instagram Insights screenshot for SAW Escola: 281,776 views and +572 net followers in 90 days"}, "es": {"brands": "Marcas y restaurantes", "games": "Games y streamers", "longs": "Videos largos", "hn1": "300 mil", "hl1": "vistas en un Reel", "hn2": "1 millón", "hl2": "de vistas en 2 meses", "hn3": "260 mil+", "hl3": "vistas en 60 días", "fonteig": "Captura de Instagram Insights, 90 días. Los números de arriba son de los primeros 60.", "igA": "Captura de Instagram Insights de SAW Escola: 281.776 vistas y +572 seguidores netos en 90 días"}};for(const l in NX)Object.assign(T[l],NX[l]);
 const W={es:"Hola Jonatha, vi tu portafolio y quiero hablar contigo.",en:"Hi Jonatha, I saw your portfolio and I'd like to talk.",pt:"Oi Jonatha, vi seu portfólio e quero conversar.","pt-PT":"Olá Jonatha, vi o seu portfólio e gostava de falar consigo."};
-function setLang(l){document.querySelectorAll('[data-t-label]').forEach(e=>e.setAttribute('aria-label',T[l][e.dataset.tLabel]));const hs=document.getElementById('heroS');if(hs){hs.dataset.k=document.getElementById('heroV').muted?'snd0':'snd1';hs.textContent=T[l][hs.dataset.k]}["wa","wa2","waf"].forEach(id=>document.getElementById(id).href="https://wa.me/558587082006?text="+encodeURIComponent(W[l]));document.getElementById("tg").href="https://t.me/jonath_sales?text="+encodeURIComponent(W[l]);document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
+function setLang(l){document.querySelectorAll('[data-t-alt]').forEach(e=>e.alt=T[l][e.dataset.tAlt]);document.querySelectorAll('[data-t-label]').forEach(e=>e.setAttribute('aria-label',T[l][e.dataset.tLabel]));const hs=document.getElementById('heroS');if(hs){hs.dataset.k=document.getElementById('heroV').muted?'snd0':'snd1';hs.textContent=T[l][hs.dataset.k]}["wa","wa2","waf"].forEach(id=>document.getElementById(id).href="https://wa.me/558587082006?text="+encodeURIComponent(W[l]));document.getElementById("tg").href="https://t.me/jonath_sales?text="+encodeURIComponent(W[l]);document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 /* Depoimentos: SÓ mensagem real, palavra por palavra, sem o nome do cliente.
    {n:quem (por idioma), r:o que foi pedido (por idioma), m:mensagem original, d:data} */
@@ -435,7 +460,7 @@ const k=e('button','✕',c);k.type='button';k.className='x';k.setAttribute('aria
 setInterval(()=>{const t=performance.now();if(nt){if((AU&&!AU.paused)||nt.querySelector(':focus-visible')||(matchMedia('(hover:hover)').matches&&nt.matches(':hover')))pt0=t;else if(t-pt0>2300)some();return}
 const m=document.documentElement.scrollHeight-innerHeight;if(ai<PR.length&&m>0&&scrollY/m>=ONDE[ai]&&(!ai||t-sumiu>6000)&&!document.querySelector('dialog[open]')){nt=pinta(PR[ai++]);AV.append(nt);void nt.offsetWidth;nt.classList.add('on');pt0=t}},200);
 function trocaAv(){if(!nt)return;if(AU)AU.pause();const c=pinta(PR[ai-1]);c.classList.add('on');nt.replaceWith(c);nt=c;pt0=performance.now()}
-const n=[new URLSearchParams(location.search).get('lang'),navigator.language,navigator.language.slice(0,2)].find(x=>T[x]);setLang(n||'es');new MutationObserver(trocaAv).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const n=[new URLSearchParams(location.search).get('lang'),navigator.language,navigator.language.slice(0,2)].map(x=>x==='pt-PT'?'pt':x).find(x=>T[x]);setLang(n||'es');new MutationObserver(trocaAv).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
 const CL={'JYOg5F70v_s':'#2fbf6b','dbuIsVG-42s':'#e3a72f','lDhLR6oWsjk':'#ea1d2c','4KpucO_74xQ':'#6a5cff','G01T1mB_gj4':'#3b8ed0','gco8EJUMpqM':'#b3162f','c9v73PibDOU':'#c0182b','bctReypQE_4':'#d12b2f','107g4lQ2aXA':'#c8434d','gwjDQpfOifk':'#e0141c','eGYb_Jd0siA':'#d42b2b','50i56p9cJp8':'#1d86d6','VmsIFzl2D7A':'#cf1020'};
 const WC={'Panela':'#ff5a1f','Jornal do Médico':'#1f57b0','Delivery Move':'#e0662f','Map':'#ebb669','Scalix':'#d63aa8','Diego Vicente':'#7a3cf0','Viviani Veloso':'#d49560','Tanilson Soares':'#2f6fb0'};
@@ -487,12 +512,13 @@ if(i.muted!=null&&o.ok&&o.som===i.muted){o.som=!i.muted;o.p.classList.toggle('so
 /* fecha o player e volta para a capa ou para o trecho mudo */
 function fecha(o){o.quer=o.som=o.vai=false;o.p.classList.remove('som');mata(o);rot(o);marca()}
 function roda(){const cheia=!!document.fullscreenElement;VD.forEach(o=>{
-if(o.mao){if(o.quer&&!o.vis&&!cheia){const q=o.p.getBoundingClientRect();if(Math.min(q.bottom,innerHeight)-Math.max(q.top,0)<q.height*.55)fecha(o);else o.vis=true}return}
+if(o.mao){if(o.quer&&!o.vis&&!cheia){const q=o.p.getBoundingClientRect();if(Math.min(q.bottom,innerHeight)-Math.max(q.top,0)<q.height*.55||Math.min(q.right,innerWidth)-Math.max(q.left,0)<q.width*.4)fecha(o);else o.vis=true}return}
 const on=o.vis&&(!!o.f||!quieto)||cheia&&!!o.f;if(on===o.vai)return;o.vai=on;
 if(o.f)diz(o,on?'playVideo':'pauseVideo');else if(on)o.loop.play().catch(()=>{});else o.loop.pause()})}
 let rt;const marca=()=>{clearTimeout(rt);rt=setTimeout(roda,150)};
 const olho=new IntersectionObserver(es=>{es.forEach(e=>{const o=VD.find(x=>x.p===e.target);if(o)o.vis=e.intersectionRatio>=.55});roda()},{threshold:[0,.55,.8]});
-function som(o,on){if(on){avisaSom(o);o.som=o.quer=o.vis=o.vai=true;o.p.classList.add('som');if(o.loop)o.loop.pause();
+const centra=o=>{const c=o.p.closest('.car');if(!c)return;const i=o.p.closest('.ci,.gc')||o.p,a=i.getBoundingClientRect(),b=c.getBoundingClientRect();c.scrollTo({left:c.scrollLeft+a.left-b.left-(b.width-a.width)/2,behavior:'instant'})};
+function som(o,on){if(on){avisaSom(o);o.som=o.quer=o.vis=o.vai=true;o.p.classList.add('som');if(o.loop)o.loop.pause();centra(o);
 const q=o.p.getBoundingClientRect();if(o.mao&&(q.top<60||q.bottom>innerHeight))o.p.scrollIntoView({block:'center',behavior:'instant'});
 if(o.f){diz(o,'unMute');diz(o,'setVolume',[100]);diz(o,'playVideo')}else cria(o);rot(o)}
 else if(o.mao){o.som=false;o.p.classList.remove('som');diz(o,'mute');rot(o)}else fecha(o)}
@@ -503,6 +529,12 @@ document.querySelectorAll('.v').forEach(b=>video(b,b,b.dataset.vid));
 document.querySelectorAll('a[data-yt]').forEach(c=>video(c,c.querySelector('.pic')||c,c.dataset.yt));
 document.addEventListener('som',e=>{if(e.detail!==AU&&AU&&!AU.paused)AU.pause();VD.forEach(o=>{if(o!==e.detail&&o.f)fecha(o)})});
 new MutationObserver(()=>VD.forEach(rot)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+// setas do carrossel (só com mouse) e menu que aparece depois do topo
+document.querySelectorAll('.ch').forEach(h=>{const c=h.parentElement.querySelector('.car'),b=[...h.querySelectorAll('button')];
+const ve=()=>{h.classList.toggle('tem',c.scrollWidth>c.clientWidth+4);b[0].disabled=c.scrollLeft<4;b[1].disabled=c.scrollLeft>c.scrollWidth-c.clientWidth-4};
+b.forEach((x,i)=>x.onclick=()=>c.scrollBy({left:(i?1:-1)*c.clientWidth*.8,behavior:calm?'auto':'smooth'}));
+c.addEventListener('scroll',ve,{passive:true});new ResizeObserver(ve).observe(c);ve()});
+new IntersectionObserver(e=>document.body.classList.toggle('desceu',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)).observe(document.querySelector('header'));
 // artes em tela cheia
 const box=document.getElementById('box'),big=box.querySelector('img'),arts=[...document.querySelectorAll('.wide figure img')];let k=0;
 const show=i=>{k=(i+arts.length)%arts.length;big.src=arts[k].src;big.alt=arts[k].alt};
@@ -598,11 +630,6 @@ if(matchMedia('(hover:hover)').matches){cards.forEach(e=>{e.addEventListener('po
 else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');on(e.target)}else{e.target.classList.remove('lit');off(e.target)}}),{threshold:.75});cards.forEach(e=>io.observe(e))}
 })();
 
-// filtro de áreas
-(function(){const bs=[...document.querySelectorAll('.areas button')];
-bs.forEach(b=>b.onclick=()=>{const a=b.dataset.a;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
- document.querySelectorAll('section[data-area]').forEach(sc=>{const show=a==='all'||sc.dataset.area===a;sc.hidden=!show;if(show){sc.classList.remove('in');void sc.offsetWidth;sc.classList.add('in')}});
- const first=document.querySelector('section[data-area]:not([hidden])');if(first&&a!=='all')first.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})})})();
 
 // gráficos desenhados com os dados reais do período
 (function(){
