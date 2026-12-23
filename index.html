@@ -182,7 +182,7 @@ section[hidden]{display:none}
 .loops .lp{position:relative;display:block;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000}
 /* botão de som e players */
 .sm{position:absolute;right:10px;bottom:10px;z-index:2;border:0;background:rgba(0,0,0,.65);color:#fff!important;font:600 12px/1.4 Poppins,sans-serif;padding:7px 12px!important;border-radius:99px;cursor:pointer}.som>.sm{background:#1f7a45}.ok>.sm{bottom:96px!important}.v::after,.pic::after{display:none!important}
-.v video,.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.v iframe,.pic iframe,.lp iframe,.retv iframe{pointer-events:none;opacity:0;transition:opacity .35s}.v iframe.ok,.pic iframe.ok,.lp iframe.ok,.retv iframe.ok{opacity:1}.ok>iframe{pointer-events:auto!important}.retv{background-size:cover!important;background-position:center!important;cursor:pointer}
+.v video,.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.v iframe,.pic iframe,.lp iframe,.retv iframe,.pic .arq{pointer-events:none;opacity:0;transition:opacity .35s}.v iframe.ok,.pic iframe.ok,.lp iframe.ok,.retv iframe.ok,.pic .arq.ok{opacity:1}.ok>iframe,.ok>.arq{pointer-events:auto!important}.retv{background-size:cover!important;background-position:center!important;cursor:pointer}
 .loops .lp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.retv{position:relative;aspect-ratio:16/9;max-width:760px;margin:14px auto;border-radius:18px;overflow:hidden;background:#000}.retv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .loops .lp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){#shorts .loops .lp:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 8px);justify-self:center}}
@@ -463,9 +463,15 @@ const VER={pt:'▶ Assistir',en:'▶ Watch',es:'▶ Ver'},CAR={pt:'Carregando…
 const quieto=calm||!!(navigator.connection&&navigator.connection.saveData),VD=[];
 const avisaSom=q=>document.dispatchEvent(new CustomEvent('som',{detail:q}));
 function rot(o){const g=document.documentElement.lang,l=T[g]||T.pt,t=o.mao&&!o.quer?VER[g]||VER.pt:o.f&&!o.ok?CAR[g]||CAR.pt:l[o.som?'snd1':'snd0'];o.b.textContent=t;if(o.c.matches('button'))o.c.setAttribute('aria-label',t)}
-const diz=(o,func,args=[])=>{if(o.f&&o.f.contentWindow)o.f.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'https://www.youtube.com')};
+/* vídeos que o YouTube deixa sem a música: tocam o arquivo original daqui */
+const ARQ={'pALCWaZj5Ro':'media/dudu_reel.mp4','NlGof-WOoZ4':'media/file_300mil.mp4'};
+const diz=(o,func,args=[])=>{if(o.f&&o.f.matches('video')){const v=o.f;if(func==='playVideo')v.play().catch(()=>{});else if(func==='pauseVideo')v.pause();else if(func==='mute')v.muted=true;else if(func==='unMute')v.muted=false;return}if(o.f&&o.f.contentWindow)o.f.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'https://www.youtube.com')};
 function pronto(o){if(!o.f||o.ok)return;o.ok=true;o.f.classList.add('ok');o.p.classList.add('ok');rot(o)}
-function cria(o){const f=document.createElement('iframe');f.title='Video';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;
+function criaArq(o){const f=document.createElement('video');f.className='arq';f.controls=f.playsInline=true;f.setAttribute('controlslist','nodownload');o.ok=false;o.st=-1;f.src=ARQ[o.id]+(o.pos>3?'#t='+Math.floor(o.pos):'');
+f.onplaying=()=>{o.st=1;o.andou=true;pronto(o);if(!o.vai)f.pause()};f.onpause=()=>{if(o.st===1)o.st=2};f.ontimeupdate=()=>{if(o.f===f)o.pos=f.currentTime};f.onended=()=>{if(o.f===f){o.pos=0;fecha(o)}};
+f.onvolumechange=()=>{if(o.f===f&&o.som===f.muted){o.som=!f.muted;o.p.classList.toggle('som',o.som);rot(o)}};f.onclick=e=>e.stopPropagation();
+o.f=f;o.p.insertBefore(f,o.b);o.p.classList.add('on');rot(o);f.play().catch(()=>{f.muted=true;f.play().catch(()=>pronto(o))})}
+function cria(o){if(ARQ[o.id])return criaArq(o);const f=document.createElement('iframe');f.title='Video';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;
 const de=o.pos>3?`&start=${Math.floor(o.pos)}`:'';o.ok=false;o.st=-1;
 f.src=`https://www.youtube.com/embed/${o.id}?autoplay=1&mute=0&playsinline=1&rel=0&controls=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${de}`;
 const ouve=()=>{if(o.f===f&&f.contentWindow)f.contentWindow.postMessage('{"event":"listening","id":1}','*')};
@@ -473,7 +479,7 @@ f.onload=()=>{ouve();setTimeout(ouve,500);setTimeout(ouve,1500)};o.f=f;o.p.inser
 /* celular que bloqueia som automático: toca mudo; presa no carregamento: abre de novo uma vez */
 setTimeout(()=>{if(o.f!==f||!o.vai)return;if(o.st!==1&&o.st!==3&&o.st!==2){diz(o,'mute');diz(o,'playVideo')}pronto(o)},3000);
 setTimeout(()=>{if(o.f===f&&o.vai&&o.st===3&&!o.andou&&!o.refez){o.refez=true;f.remove();cria(o)}},9000)}
-function mata(o){if(o.f){o.f.remove();o.f=null}o.ok=o.andou=false;o.p.classList.remove('on','ok')}
+function mata(o){if(o.f){if(o.f.matches('video')){const v=o.f;v.onpause=v.onvolumechange=null;v.pause()}o.f.remove();o.f=null}o.ok=o.andou=false;o.p.classList.remove('on','ok')}
 addEventListener('message',e=>{if(e.origin!=='https://www.youtube.com')return;const o=VD.find(o=>o.f&&o.f.contentWindow===e.source);if(!o)return;let i;try{i=JSON.parse(e.data).info}catch(_){return}if(!i||typeof i!=='object')return;
 if(i.currentTime>0){o.pos=i.currentTime;o.andou=true}
 if(i.playerState!=null){o.st=i.playerState;if(o.st===1){pronto(o);diz(o,'unloadModule',['captions'])}if(o.st===0){o.pos=0;fecha(o);return}}
@@ -482,7 +488,7 @@ if(i.muted!=null&&o.ok&&o.som===i.muted){o.som=!i.muted;o.p.classList.toggle('so
 /* fecha o player e volta para a capa ou para o trecho mudo */
 function fecha(o){o.quer=o.som=o.vai=false;o.p.classList.remove('som');mata(o);rot(o);marca()}
 function roda(){const cheia=!!document.fullscreenElement;VD.forEach(o=>{
-if(o.mao){if(o.quer&&!o.vis&&!cheia)fecha(o);return}
+if(o.mao){if(o.quer&&!o.vis&&!cheia){const q=o.p.getBoundingClientRect();if(Math.min(q.bottom,innerHeight)-Math.max(q.top,0)<q.height*.55)fecha(o);else o.vis=true}return}
 const on=o.vis&&(!!o.f||!quieto)||cheia&&!!o.f;if(on===o.vai)return;o.vai=on;
 if(o.f)diz(o,on?'playVideo':'pauseVideo');else if(on)o.loop.play().catch(()=>{});else o.loop.pause()})}
 let rt;const marca=()=>{clearTimeout(rt);rt=setTimeout(roda,150)};
