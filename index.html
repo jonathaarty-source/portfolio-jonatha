@@ -81,7 +81,7 @@ figure{cursor:zoom-in;transition:transform .2s}figure:hover{transform:scale(1.03
 #side header{position:sticky;top:0;flex-direction:row;justify-content:space-between;margin:0;padding:14px 18px;background:var(--card);border-bottom:1px solid var(--line)}
 #side header button{background:rgba(255,255,255,.12);border:0;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer}
 #side .imgs{padding:16px;display:grid;gap:14px}
-#side img{width:100%;display:block;border-radius:12px}
+#side img{width:100%;display:block;border-radius:12px}.vds{display:grid;grid-template-columns:1fr 1fr;gap:14px}.vd{margin:0;aspect-ratio:auto!important;background:none;border:0;overflow:visible}.vd video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border-radius:12px;background:#000}.vd video:fullscreen{object-fit:contain;border-radius:0}.vd figcaption{display:block;position:static;background:none;padding:8px 0 0;text-align:center;font-size:14px;font-weight:600}.qt{display:block;text-align:center;font-size:12.5px;color:var(--mut,#9aa4b2);margin-top:2px;min-height:18px}@media(max-width:480px){.vds{gap:10px}.vd figcaption{font-size:12.5px}}
 @media(max-width:760px){.shorts.four{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.brands{grid-template-columns:minmax(0,300px)}}
 @media(prefers-reduced-motion:reduce){#side[open]{animation:none}}
@@ -520,11 +520,19 @@ const M='https://mir-s3-cdn-cf.behance.net/project_modules/',P={
 'Diego Vicente':['1400_webp/5e5472241988715.6964159810710.jpg'],
 'Viviani Veloso':['1400_webp/ae735f241528977.695aa1645f678.png','1400_webp/66431c241528977.695aa1645ff4a.png'],
 'Jornal do Médico':['img/w_jornal.jpg','img/jornal_summit.jpg'],
-'Tanilson Soares':['img/tanilson_cartao_B.jpg']};
+'Tanilson Soares':['img/tanilson_cartao_B.jpg','media/tanilson_aniversario.mp4','media/tanilson_familia.mp4','img/tanilson_natal_claro.jpg','img/tanilson_natal_azul.jpg','img/tanilson_natal_vermelho.jpg']};
+/* nome dos vídeos que abrem na lateral: [pt, en, es] */
+const NV={'media/tanilson_aniversario.mp4':['Homenagem de aniversário','Birthday tribute','Homenaje de cumpleaños'],'media/tanilson_familia.mp4':['Mensagens da família','Family messages','Mensajes de la familia']};
+const LG=()=>({en:1,es:2})[document.documentElement.lang]||0,PL=[['arte','artes','vídeo','vídeos','e'],['design','designs','video','videos','and'],['diseño','diseños','video','videos','y']];
+const peca=(u,name)=>u.endsWith('.mp4')?`<figure class="vd"><video src="${u}" poster="${u.replace('.mp4','.jpg')}" controls playsinline preload="none" controlslist="nodownload"></video><figcaption>${NV[u][LG()]}</figcaption></figure>`:`<img src="${u.startsWith('img/')?u:M+u}" alt="${name}">`;
 const side=document.getElementById('side');
 document.querySelectorAll('#works figure').forEach(f=>{const name=f.querySelector('figcaption').textContent;f.dataset.c=WC[name]||'';f.style.setProperty('--c',WC[name]||'#23874c');f.tabIndex=0;f.style.cursor='pointer';
-  const o=()=>{document.getElementById('sideT').textContent=name;side.querySelector('.imgs').innerHTML=P[name].map(u=>`<img src="${u.startsWith('img/')?u:M+u}" alt="${name}">`).join('');side.showModal();side.scrollTop=0};
-  f.onclick=o;f.onkeydown=e=>{if(e.key==='Enter')o()}});
+  const o=()=>{document.getElementById('sideT').textContent=name;side.querySelector('.imgs').innerHTML=P[name].map(u=>peca(u,name)).join('').replace(/(<figure class="vd">.*<\/figure>)/s,'<div class="vds">$1</div>');
+const vs=[...side.querySelectorAll('video')];vs.forEach(v=>v.onplay=()=>{avisaSom(v);vs.forEach(x=>{if(x!==v)x.pause()})});side.showModal();side.scrollTop=0};
+  f.onclick=o;f.onkeydown=e=>{if(e.key==='Enter')o()};
+  const q=document.createElement('small'),nv=P[name].filter(u=>u.endsWith('.mp4')).length,na=P[name].length-nv;q.className='qt';f.append(q);
+  const cq=()=>{const w=PL[LG()];q.textContent=na+nv<2?'':na+' '+w[na>1?1:0]+(nv?` ${w[4]} ${nv} ${w[nv>1?3:2]}`:'')};cq();new MutationObserver(cq).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})});
+side.addEventListener('close',()=>side.querySelectorAll('video').forEach(v=>v.pause()));
 side.querySelector('button').onclick=()=>side.close();side.onclick=e=>{if(e.target===side)side.close()};
 // entrada das seções, menu ativo, contador
 const num=document.querySelector('.num');let counted=false;
