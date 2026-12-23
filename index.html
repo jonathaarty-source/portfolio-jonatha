@@ -346,7 +346,7 @@ nav{flex-wrap:wrap}nav button{display:inline-flex;align-items:center;gap:7px;min
 <section id="longs" data-area="biz"><h2 data-t="longs"></h2><div class="grid longs" data-ids="bctReypQE_4,107g4lQ2aXA,gwjDQpfOifk,eGYb_Jd0siA,50i56p9cJp8,VmsIFzl2D7A"></div></section>
 
 <section id="thumbs"><h2 data-t="thumbs"></h2>
-<figure class="hero"><div class="hv"><video id="vcV" src="media/vicecity_processo.mp4" poster="media/vicecity_processo.jpg" autoplay muted loop playsinline preload="none" aria-label="Thumb Vice City, base 3D e arte final"></video><button type="button" id="vcS" class="snd" aria-pressed="false"></button></div><figcaption><b>GTA VI · Vice City</b><span data-t="vcT"></span></figcaption></figure>
+<figure class="hero"><div class="hv"><video id="vcV" src="media/vicecity_processo.mp4" poster="media/vicecity_processo.jpg" muted loop playsinline preload="none" aria-label="Thumb Vice City, base 3D e arte final"></video><button type="button" id="vcS" class="snd" aria-pressed="false"></button></div><figcaption><b>GTA VI · Vice City</b><span data-t="vcT"></span></figcaption></figure>
 <div class="grid wide">
 <figure><img src="img/thumb_cofre.jpg" alt="Thumbnail GTA VI, safe"></figure>
 <figure><img src="img/thumb_vicecity.jpg" alt="Thumbnail GTA VI, Vice City"></figure>
@@ -431,11 +431,11 @@ const base='https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/';
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Vídeos: rodam SEM som só quando estão na tela, param ao sair; o som entra no toque em "Ativar som"
    e continua ligado naquele vídeo. Só um vídeo com som por vez.
-   Vídeos longos (.longs e .retv) ficam parados até a pessoa apertar, e aí já tocam com som. */
+   O automático vale até os três Reels de .loops; dali para baixo os vídeos ficam parados até a pessoa apertar, e aí já tocam com som. */
 const VER={pt:'▶ Assistir',en:'▶ Watch',es:'▶ Ver'};
 const quieto=calm||!!(navigator.connection&&navigator.connection.saveData),VD=[],MAXV=innerWidth<760?2:3;
 const avisaSom=q=>document.dispatchEvent(new CustomEvent('som',{detail:q}));
-function rot(o){const l=T[document.documentElement.lang]||T.pt,t=o.longo&&!o.quer?VER[document.documentElement.lang]||VER.pt:l[o.som?'snd1':'snd0'];o.b.textContent=t;if(o.c.matches('button'))o.c.setAttribute('aria-label',t)}
+function rot(o){const l=T[document.documentElement.lang]||T.pt,t=o.mao&&!o.quer?VER[document.documentElement.lang]||VER.pt:l[o.som?'snd1':'snd0'];o.b.textContent=t;if(o.c.matches('button'))o.c.setAttribute('aria-label',t)}
 function manda(o){clearTimeout(o.t1);clearTimeout(o.t2);const go=()=>{if(!o.f||!o.f.contentWindow)return;const m=(func,args=[])=>o.f.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'https://www.youtube.com');
 if(o.vai){m(o.som?'unMute':'mute');if(o.som)m('setVolume',[100]);m('playVideo');m('unloadModule',['captions'])}else m('pauseVideo')};go();o.t1=setTimeout(go,700);o.t2=setTimeout(go,1800)}
 function cria(o){const f=document.createElement('iframe');f.title='Video';f.allow='autoplay; encrypted-media; fullscreen';f.allowFullscreen=true;f.tabIndex=-1;
@@ -444,15 +444,15 @@ function liga(o){if(o.vai)return;o.vai=true;o.hora=performance.now();if(o.loop&&
 function desliga(o){if(!o.vai)return;o.vai=false;if(o.loop)o.loop.pause();manda(o)}
 /* toca os mais perto do centro da tela, no máximo MAXV, e solta os que ficaram para trás */
 function roda(){const meio=o=>{const q=o.p.getBoundingClientRect();return Math.hypot(q.top+q.height/2-innerHeight/2,(q.left+q.width/2-innerWidth/2)/4)};
-const q=VD.filter(o=>o.vis&&(o.quer||!quieto&&!o.longo)).sort((a,b)=>(b.som-a.som)||meio(a)-meio(b)),leve=q.filter(o=>o.loop&&!o.som&&!o.f),pes=q.filter(o=>!(o.loop&&!o.som&&!o.f)).slice(0,MAXV);
+const q=VD.filter(o=>o.vis&&(o.quer||!quieto&&!o.mao)).sort((a,b)=>(b.som-a.som)||meio(a)-meio(b)),leve=q.filter(o=>o.loop&&!o.som&&!o.f),pes=q.filter(o=>!(o.loop&&!o.som&&!o.f)).slice(0,MAXV);
 VD.forEach(o=>leve.includes(o)||pes.includes(o)?liga(o):desliga(o));
 VD.filter(o=>o.f&&!o.vai&&!o.som).sort((a,b)=>b.hora-a.hora).slice(3).forEach(o=>{o.f.remove();o.f=null;o.p.classList.remove('on')})}
 let rt;const marca=()=>{clearTimeout(rt);rt=setTimeout(roda,300)};
 const olho=new IntersectionObserver(es=>{es.forEach(e=>{const o=VD.find(x=>x.p===e.target);if(o)o.vis=e.intersectionRatio>=.55});marca()},{threshold:[0,.55,.8]});
 addEventListener('scroll',marca,{passive:true});
 function som(o,on){o.som=on;o.quer=true;o.p.classList.toggle('som',on);rot(o);if(on){avisaSom(o);o.vis=true;if(o.loop)o.loop.pause();o.vai=true;o.hora=performance.now();if(!o.f)cria(o);else manda(o)}else manda(o);marca()}
-const LP=['dbuIsVG-42s','lDhLR6oWsjk','4KpucO_74xQ','FrwpGJrOLe8','NlGof-WOoZ4','VMHfRz38f9g','pALCWaZj5Ro'];/* têm trecho mudo em media/loop_ID.mp4 */
-function video(c,p,id){if(LP.includes(id)){const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='none';v.src=`media/loop_${id}.mp4`;v.setAttribute('aria-hidden','true');p.append(v)}const b=document.createElement(c===p&&c.matches('div')?'button':'span');b.className='sm';p.append(b);const o={c,p,id,b,longo:c.matches('.longs .v,.retv'),som:false,vis:false,vai:false,quer:false,f:null,hora:0,loop:p.querySelector('video')};VD.push(o);rot(o);
+const LP=['dbuIsVG-42s','lDhLR6oWsjk'],FIM=document.querySelector('.loops');/* têm trecho mudo em media/loop_ID.mp4 */
+function video(c,p,id){if(LP.includes(id)){const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='none';v.src=`media/loop_${id}.mp4`;v.setAttribute('aria-hidden','true');p.append(v)}const b=document.createElement(c===p&&c.matches('div')?'button':'span');b.className='sm';p.append(b);const o={c,p,id,b,longo:c.matches('.longs .v,.retv'),mao:!!(FIM.compareDocumentPosition(c)&4)&&!FIM.contains(c),som:false,vis:false,vai:false,quer:false,f:null,hora:0,loop:p.querySelector('video')};VD.push(o);rot(o);
 c.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();som(o,!o.som)});olho.observe(p);return o}
 document.querySelectorAll('.v').forEach(b=>video(b,b,b.dataset.vid));
 document.querySelectorAll('a[data-yt]:not(.ret)').forEach(c=>video(c,c.querySelector('.pic')||c,c.dataset.yt));
@@ -499,13 +499,14 @@ cpl();new MutationObserver(cpl).observe(document.documentElement,{attributes:tru
 // hero com som opcional e loops mudos (pausam fora da tela e com movimento reduzido)
 (function(){
 const hvs=[['heroV','heroS'],['vcV','vcS']].map(p=>p.map(x=>document.getElementById(x)));
-const lab=()=>{const l=document.documentElement.lang;hvs.forEach(([v,b])=>{b.textContent=T[l]?T[l][v.muted?'snd0':'snd1']:'';b.setAttribute('aria-pressed',!v.muted)})};
-hvs.forEach(([v,b])=>b.onclick=()=>{const on=v.muted;hvs.forEach(([o])=>o.muted=true);v.muted=!on;if(on){avisaSom(v);v.play()}lab()});
+const lab=()=>{const l=document.documentElement.lang;hvs.forEach(([v,b])=>{b.textContent=v.id==='vcV'&&!v.dataset.q?VER[l]||VER.pt:T[l]?T[l][v.muted?'snd0':'snd1']:'';b.setAttribute('aria-pressed',!v.muted)})};
+hvs.forEach(([v,b])=>b.onclick=()=>{const on=v.muted;v.dataset.q=1;hvs.forEach(([o])=>o.muted=true);v.muted=!on;if(on){avisaSom(v);v.play()}lab()});
 document.addEventListener('som',e=>{hvs.forEach(([v])=>{if(v!==e.detail)v.muted=true});lab()});
+hvs[1][0].style.cursor='pointer';hvs[1][0].onclick=()=>hvs[1][1].click();
 lab();new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 const vs=hvs.map(p=>p[0]);
 if(calm){vs.forEach(v=>{v.removeAttribute('autoplay');v.pause()})}
-if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});vs.forEach(v=>io.observe(v))}
+if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.id!=='vcV'||v.dataset.q)v.play().catch(()=>{})}else v.pause()}),{threshold:.25});vs.forEach(v=>io.observe(v))}
 })();
 
 // contadores 0 -> valor certo, brilho, inclinação e repetir ao clicar
