@@ -182,7 +182,7 @@ section[hidden]{display:none}
 .loops .lp{position:relative;display:block;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000}
 /* botão de som e players */
 .sm{position:absolute;right:10px;bottom:10px;z-index:2;border:0;background:rgba(0,0,0,.65);color:#fff!important;font:600 12px/1.4 Poppins,sans-serif;padding:7px 12px!important;border-radius:99px;cursor:pointer}.som>.sm{background:#1f7a45}.longs .som>.sm,.retv.som>.sm{bottom:58px}.v::after,.pic::after{display:none!important}
-.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.v iframe,.pic iframe,.lp iframe,.retv iframe{pointer-events:none;opacity:0;transition:opacity .35s}.v iframe.ok,.pic iframe.ok,.lp iframe.ok,.retv iframe.ok{opacity:1}.longs .som iframe,.retv.som iframe{pointer-events:auto!important}.retv{background-size:cover!important;background-position:center!important;cursor:pointer}
+.v video,.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.v iframe,.pic iframe,.lp iframe,.retv iframe{pointer-events:none;opacity:0;transition:opacity .35s}.v iframe.ok,.pic iframe.ok,.lp iframe.ok,.retv iframe.ok{opacity:1}.longs .som iframe,.retv.som iframe{pointer-events:auto!important}.retv{background-size:cover!important;background-position:center!important;cursor:pointer}
 .loops .lp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.retv{position:relative;aspect-ratio:16/9;max-width:760px;margin:14px auto;border-radius:18px;overflow:hidden;background:#000}.retv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .loops .lp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){#shorts .loops .lp:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 8px);justify-self:center}}
@@ -451,7 +451,7 @@ let rt;const marca=()=>{clearTimeout(rt);rt=setTimeout(roda,300)};
 const olho=new IntersectionObserver(es=>{es.forEach(e=>{const o=VD.find(x=>x.p===e.target);if(o)o.vis=e.intersectionRatio>=.55});marca()},{threshold:[0,.55,.8]});
 addEventListener('scroll',marca,{passive:true});
 function som(o,on){o.som=on;o.quer=true;o.p.classList.toggle('som',on);rot(o);if(on){avisaSom(o);o.vis=true;if(o.loop)o.loop.pause();o.vai=true;o.hora=performance.now();if(!o.f)cria(o);else manda(o)}else manda(o);marca()}
-const LP=['FrwpGJrOLe8','NlGof-WOoZ4','VMHfRz38f9g','pALCWaZj5Ro'];/* têm trecho mudo em media/loop_ID.mp4 */
+const LP=['dbuIsVG-42s','lDhLR6oWsjk','4KpucO_74xQ','FrwpGJrOLe8','NlGof-WOoZ4','VMHfRz38f9g','pALCWaZj5Ro'];/* têm trecho mudo em media/loop_ID.mp4 */
 function video(c,p,id){if(LP.includes(id)){const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='none';v.src=`media/loop_${id}.mp4`;v.setAttribute('aria-hidden','true');p.append(v)}const b=document.createElement(c===p&&c.matches('div')?'button':'span');b.className='sm';p.append(b);const o={c,p,id,b,longo:c.matches('.longs .v,.retv'),som:false,vis:false,vai:false,quer:false,f:null,hora:0,loop:p.querySelector('video')};VD.push(o);rot(o);
 c.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();som(o,!o.som)});olho.observe(p);return o}
 document.querySelectorAll('.v').forEach(b=>video(b,b,b.dataset.vid));
