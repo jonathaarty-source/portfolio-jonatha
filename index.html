@@ -439,7 +439,7 @@ function trocaAv(){if(!nt)return;if(AU)AU.pause();const c=pinta(PR[ai-1]);c.clas
 const n=[new URLSearchParams(location.search).get('lang'),navigator.language,navigator.language.slice(0,2)].find(x=>T[x]);setLang(n||'es');new MutationObserver(trocaAv).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
 const CL={'JYOg5F70v_s':'#2fbf6b','dbuIsVG-42s':'#e3a72f','lDhLR6oWsjk':'#ea1d2c','4KpucO_74xQ':'#6a5cff','G01T1mB_gj4':'#3b8ed0','gco8EJUMpqM':'#b3162f','c9v73PibDOU':'#c0182b','bctReypQE_4':'#d12b2f','107g4lQ2aXA':'#c8434d','gwjDQpfOifk':'#e0141c','eGYb_Jd0siA':'#d42b2b','50i56p9cJp8':'#1d86d6','VmsIFzl2D7A':'#cf1020'};
-const WC={'Panela':'#ff5a1f','Delivery Move':'#e0662f','Map':'#ebb669','Scalix':'#d63aa8','Diego Vicente':'#7a3cf0','Viviani Veloso':'#d49560','Tanilson Soares':'#2f6fb0'};
+const WC={'Panela':'#ff5a1f','Jornal do Médico':'#1f57b0','Delivery Move':'#e0662f','Map':'#ebb669','Scalix':'#d63aa8','Diego Vicente':'#7a3cf0','Viviani Veloso':'#d49560','Tanilson Soares':'#2f6fb0'};
 document.querySelectorAll('[data-ids]').forEach(g=>g.dataset.ids.split(',').forEach(id=>{
   const b=document.createElement('button');b.className='v';b.dataset.c=CL[id]||'';b.style.setProperty('--c',CL[id]||'#23874c');b.setAttribute('aria-label','Play video');
   const i=new Image();i.alt='';i.loading='lazy';const hq=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -449,9 +449,9 @@ document.querySelectorAll('[data-ids]').forEach(g=>g.dataset.ids.split(',').forE
   g.append(b)}));
 
 /* [nome, arquivo, proporção, soma da linha no pc, vãos, soma no celular, vãos, ordem no celular] : cada arte inteira, sem corte */
-[['Panela','w_panela',1.7778,2.5835,1,1.7778,0,1],['Map','w_map',.8057,2.5835,1,1.6064,1,2],
-['Diego Vicente','w_diego',.8007,2.7601,2,1.6064,1,3],['Viviani Veloso','w_viviani',1.1889,2.7601,2,1.1889,0,4],['Scalix','w_scalix',.7705,2.7601,2,1.7694,1,5],
-['Delivery Move','w_delivery',.9989,2.5791,1,1.7694,1,6],['Tanilson Soares','tanilson_cartao_B',1.5802,2.5791,1,1.5802,0,7]].forEach(([a,f,r,s,g,ms,mg,k])=>{
+[['Panela','w_panela',1.7778,2.5141,1,1.7778,0,1],['Jornal do Médico','w_jornal',.7363,2.5141,1,.7363,0,2],
+['Map','w_map',.8057,2.7953,2,1.6064,1,3],['Diego Vicente','w_diego',.8007,2.7953,2,1.6064,1,4],['Viviani Veloso','w_viviani',1.1889,2.7953,2,1.1889,0,5],
+['Scalix','w_scalix',.7705,3.3496,2,1.7694,1,6],['Delivery Move','w_delivery',.9989,3.3496,2,1.7694,1,7],['Tanilson Soares','tanilson_cartao_B',1.5802,3.3496,2,1.5802,0,8]].forEach(([a,f,r,s,g,ms,mg,k])=>{
   document.getElementById('works').insertAdjacentHTML('beforeend',`<figure style="--r:${r};--s:${s};--g:${g};--ms:${ms};--mg:${mg};order:${k}"><div class="ar"><img loading="lazy" src="img/${f}.jpg" alt="${a}"></div><figcaption>${a}</figcaption></figure>`)});
 
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -519,6 +519,7 @@ const M='https://mir-s3-cdn-cf.behance.net/project_modules/',P={
 'Scalix':['max_1200_webp/1f1419241990011.696425c65a84e.jpg'],
 'Diego Vicente':['1400_webp/5e5472241988715.6964159810710.jpg'],
 'Viviani Veloso':['1400_webp/ae735f241528977.695aa1645f678.png','1400_webp/66431c241528977.695aa1645ff4a.png'],
+'Jornal do Médico':['img/w_jornal.jpg','img/jornal_summit.jpg','img/jornal_rio.jpg'],
 'Tanilson Soares':['img/tanilson_cartao_B.jpg']};
 const side=document.getElementById('side');
 document.querySelectorAll('#works figure').forEach(f=>{const name=f.querySelector('figcaption').textContent;f.dataset.c=WC[name]||'';f.style.setProperty('--c',WC[name]||'#23874c');f.tabIndex=0;f.style.cursor='pointer';
