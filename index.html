@@ -234,6 +234,11 @@ section[hidden]{display:none}
  .fi small,.fba-stats span,.src,.ba-card span,.ba-kpis span,.kpis span,.fbrole{font-size:13px}
  #menu a{font-size:15px}
 }
+.fmore,#games .fmore{flex-direction:column;align-items:stretch;gap:0;max-width:369px;margin:22px auto 0;padding:0;overflow:hidden;text-align:center}
+.fmore img{width:100%;height:auto;aspect-ratio:9/16;border-radius:0}
+.fmore span{padding:14px}
+.hero{max-width:420px}
+@media(max-width:600px){.fmore,#games .fmore{max-width:270px;margin-top:16px}.hero{max-width:340px}}
 </style>
 </head>
 <body>
@@ -247,7 +252,7 @@ section[hidden]{display:none}
 </nav>
 <header>
 <div class="id">
-<img src="img/avatar.svg" alt="Jonatha Sales" width="112" height="112">
+<img src="img/jonatha.jpg" alt="Jonatha Sales" width="112" height="112">
 <div><h1>Jonatha Sales</h1><p data-t="role"></p></div>
 </div>
 <div class="wire"></div>
@@ -265,10 +270,10 @@ section[hidden]{display:none}
 <section id="file" data-area="game">
 <div class="fba"><h3 data-t="fbT"></h3><p class="fbrole" data-t="fbRole"></p>
 <div class="fba-row">
-<a class="fcard" href="https://www.instagram.com/reel/DTypyEUka1C/" target="_blank" rel="noopener"><img src="img/file_antes.jpg" alt="Filé, Reel antes" loading="lazy"><div class="fi"><small data-t="fbB"></small><div class="fba-stats"><div><b>48</b><span data-t="fbLikes"></span></div><div><b>6</b><span data-t="fbCom"></span></div></div></div></a>
-<a class="fcard on" href="https://www.instagram.com/filezera_/reel/DWm-LfMEbxX/" target="_blank" rel="noopener"><img src="img/file_depois.jpg" alt="Filé, Reel depois" loading="lazy"><div class="fi"><small data-t="fbA"></small><div class="fba-stats"><div><b data-n="300" data-suf=" mil">300 mil</b><span data-t="fbViews"></span></div><div><b>7.667</b><span data-t="fbLikes"></span></div><div><b>892</b><span data-t="fbCom"></span></div></div></div></a>
+<a class="fcard" href="https://www.instagram.com/reel/DTypyEUka1C/" target="_blank" rel="noopener"><img src="img/file_antes_v2.jpg" alt="Filé, Reel antes" loading="lazy"><div class="fi"><small data-t="fbB"></small><div class="fba-stats"><div><b>48</b><span data-t="fbLikes"></span></div><div><b>6</b><span data-t="fbCom"></span></div></div></div></a>
+<a class="fcard on" href="https://www.instagram.com/filezera_/reel/DWm-LfMEbxX/" target="_blank" rel="noopener"><img src="img/file_depois_v2.jpg" alt="Filé, Reel depois" loading="lazy"><div class="fi"><small data-t="fbA"></small><div class="fba-stats"><div><b data-n="300" data-suf=" mil">300 mil</b><span data-t="fbViews"></span></div><div><b>7.667</b><span data-t="fbLikes"></span></div><div><b>892</b><span data-t="fbCom"></span></div></div></div></a>
 </div>
-<a class="fmore" href="https://www.instagram.com/filezera_/reel/DT_eF6ukZTj/" target="_blank" rel="noopener"><img src="img/file_bom.jpg" alt="Filé, outro Reel" loading="lazy"><span data-t="fbMore"></span></a>
+<a class="fmore" href="https://www.instagram.com/filezera_/reel/DT_eF6ukZTj/" target="_blank" rel="noopener"><img src="img/file_bom_v2.jpg" alt="Filé, outro Reel" loading="lazy"><span data-t="fbMore"></span></a>
 <p class="src" data-t="fbSrc"></p></div>
 </section>
 
@@ -278,7 +283,7 @@ section[hidden]{display:none}
 </div></section>
 
 <section id="shorts" data-area="biz"><h2 data-t="shorts"></h2>
-<figure class="hero"><div class="hv"><video id="heroV" src="media/antes_depois_reel.mp4" poster="media/antes_depois_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Antes e depois de edição de Reel"></video><button type="button" id="heroS" class="snd" aria-pressed="false"></button></div><figcaption><b data-t="heroT"></b><span data-t="heroS2"></span></figcaption></figure>
+<figure class="hero"><div class="hv"><video id="heroV" src="media/antes_depois_vidro.mp4" poster="media/antes_depois_vidro.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Antes e depois de edição de Reel"></video><button type="button" id="heroS" class="snd" aria-pressed="false"></button></div><figcaption><b data-t="heroT"></b><span data-t="heroS2"></span></figcaption></figure>
 <div class="grid shorts loops"><a class="lp" href="https://www.youtube.com/shorts/G01T1mB_gj4" target="_blank" rel="noopener" data-t-label="lpL"><video muted loop playsinline autoplay preload="metadata" poster="media/loop_G01T1mB_gj4.jpg" src="media/loop_G01T1mB_gj4.mp4" aria-hidden="true"></video></a><a class="lp" href="https://www.youtube.com/shorts/gco8EJUMpqM" target="_blank" rel="noopener" data-t-label="lpL"><video muted loop playsinline autoplay preload="metadata" poster="media/loop_gco8EJUMpqM.jpg" src="media/loop_gco8EJUMpqM.mp4" aria-hidden="true"></video></a><a class="lp" href="https://www.youtube.com/shorts/c9v73PibDOU" target="_blank" rel="noopener" data-t-label="lpL"><video muted loop playsinline autoplay preload="metadata" poster="media/loop_c9v73PibDOU.jpg" src="media/loop_c9v73PibDOU.mp4" aria-hidden="true"></video></a></div></section>
 
 <section id="ba"><h2 data-t="baT"></h2><p class="basub" data-t="baS"></p>
@@ -305,7 +310,7 @@ section[hidden]{display:none}
 
 <div class="grid brands">
 <div><h3 data-t="duT"></h3><div class="grid shorts" data-ids="4KpucO_74xQ"></div></div>
-</div><a class="fmore" href="https://www.instagram.com/clipsdudu085/reel/DXIL8VzkbXD/" target="_blank" rel="noopener"><img src="img/dudu_reel.jpg" alt="Dudu, Reel de GTA RP" loading="lazy"><span data-t="duMore"></span></a>
+</div><a class="fmore" href="https://www.instagram.com/clipsdudu085/reel/DXIL8VzkbXD/" target="_blank" rel="noopener"><img src="img/dudu_reel_v2.jpg" alt="Dudu, Reel de GTA RP" loading="lazy"><span data-t="duMore"></span></a>
 </section>
 
 <section id="longs" data-area="biz"><h2 data-t="longs"></h2><div class="grid longs" data-ids="bctReypQE_4,107g4lQ2aXA,gwjDQpfOifk,eGYb_Jd0siA,50i56p9cJp8,VmsIFzl2D7A"></div></section>
