@@ -520,9 +520,9 @@ const M='https://mir-s3-cdn-cf.behance.net/project_modules/',P={
 'Diego Vicente':['1400_webp/5e5472241988715.6964159810710.jpg'],
 'Viviani Veloso':['1400_webp/ae735f241528977.695aa1645f678.png','1400_webp/66431c241528977.695aa1645ff4a.png'],
 'Jornal do Médico':['img/w_jornal.jpg','img/jornal_summit.jpg'],
-'Tanilson Soares':['img/tanilson_cartao_B.jpg','media/tanilson_aniversario.mp4','media/tanilson_familia.mp4','img/tanilson_natal_claro.jpg','img/tanilson_natal_azul.jpg','img/tanilson_natal_vermelho.jpg']};
+'Tanilson Soares':['img/tanilson_cartao_B.jpg','media/tanilson_aniversario_leg.mp4','media/tanilson_familia_leg.mp4']};
 /* nome dos vídeos que abrem na lateral: [pt, en, es] */
-const NV={'media/tanilson_aniversario.mp4':['Homenagem de aniversário','Birthday tribute','Homenaje de cumpleaños'],'media/tanilson_familia.mp4':['Mensagens da família','Family messages','Mensajes de la familia']};
+const NV={'media/tanilson_aniversario_leg.mp4':['Homenagem de aniversário','Birthday tribute','Homenaje de cumpleaños'],'media/tanilson_familia_leg.mp4':['Mensagens da família','Family messages','Mensajes de la familia']};
 const LG=()=>({en:1,es:2})[document.documentElement.lang]||0,PL=[['arte','artes','vídeo','vídeos','e'],['design','designs','video','videos','and'],['diseño','diseños','video','videos','y']];
 const peca=(u,name)=>u.endsWith('.mp4')?`<figure class="vd"><video src="${u}" poster="${u.replace('.mp4','.jpg')}" controls playsinline preload="none" controlslist="nodownload"></video><figcaption>${NV[u][LG()]}</figcaption></figure>`:`<img src="${u.startsWith('img/')?u:M+u}" alt="${name}">`;
 const side=document.getElementById('side');
